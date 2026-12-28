@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<script>
+/* =====================================================================
+   ISI RALLY FOTO. Semua yang boleh Bapak/Ibu guru ubah ada di bagian ini.
+
+   - Ganti teks di antara tanda kutip "..."
+   - Jangan hapus koma, kurung, atau tanda kutipnya
+   - JAWABAN YANG BENAR SELALU DITULIS PALING PERTAMA.
+     Aplikasi mengacak urutan pilihan untuk setiap siswa.
+   - Bank soal: tiap pos punya 8 soal, tiap siswa mendapat 2. Pembagian
+     supaya teman yang absennya berdekatan tidak sama hanya berlaku bila tetap 8 soal.
+   ===================================================================== */
+
+const RALLY = {
+  judul: "Rally Foto",
+  sekolah: "SMK Negeri 7 Surakarta",
+  pengembang: "Noves Hendiansa",
+
+  // Pilihan kelas di halaman awal. SESUAIKAN dengan nama kelas sebenarnya.
+  kelas: ["X Broadcast 1", "X Broadcast 2", "XI Broadcast 1", "XI Broadcast 2"],
+
+  // Jumlah soal yang dikerjakan siswa di tiap pos
+  soalPerPos: 2,
+
+  /* Tiap pos berisi: materi singkat, bank soal, lalu misi foto.
+     gambar : nama gambar bawaan, atau nama file foto sendiri, misalnya "pos1.jpg"
+              (taruh di folder yang sama)
+     menit  : batas waktu memotret
+     garis  : true = garis sepertiga langsung tampil di kamera                */
+  tingkat: [
+    /* ======================= TINGKAT 1 ======================= */
+    {
+      tema: "Kamera Dasar",
+      pos: [
+        {
+          nama: "Ukuran gambar",
+          gambar: "ukuran",
+          materi: "Ukuran gambar (shot size) menentukan seberapa banyak bagian subjek yang terlihat. Makin dekat gambarnya, makin kuat emosinya. Makin jauh, makin jelas tempatnya.",
+          soal: [
+            { tanya: "Presenter berita tampil dari kepala sampai pinggang. Ukuran gambar apa yang dipakai?", pilihan: ["Medium shot", "Long shot", "Close up"], alasan: "Medium shot menampilkan kepala sampai pinggang, jadi wajah dan gerak tangan sama-sama terlihat." },
+            { tanya: "Kamu ingin penonton melihat mata tokoh yang mulai berkaca-kaca. Ukuran mana yang paling tepat?", pilihan: ["Close up", "Medium shot", "Long shot"], alasan: "Close up membuat wajah memenuhi gambar, sehingga ekspresi kecil pun terbaca." },
+            { tanya: "Penari tampil dari ujung kepala sampai kaki, lengkap dengan panggungnya. Ukuran apa ini?", pilihan: ["Long shot", "Medium shot", "Close up"], alasan: "Long shot memperlihatkan seluruh badan beserta tempatnya." },
+            { tanya: "Adegan pertama harus menunjukkan bahwa cerita terjadi di pasar. Ukuran mana yang dipilih?", pilihan: ["Long shot", "Close up", "Medium shot"], alasan: "Gambar yang lebar memberi tahu penonton di mana cerita berlangsung." },
+            { tanya: "Apa yang hilang kalau seluruh film hanya memakai close up?", pilihan: ["Penonton tidak tahu tempatnya", "Emosi tokoh tidak terlihat", "Wajah tokoh terlalu kecil"], alasan: "Close up kuat untuk emosi, tetapi hampir tidak menunjukkan lokasi." },
+            { tanya: "Dua orang mengobrol sambil menggerakkan tangan. Ukuran mana yang memuat wajah dan gerak tangannya?", pilihan: ["Medium shot", "Close up", "Long shot dari jauh"], alasan: "Medium shot cukup dekat untuk wajah dan cukup lebar untuk tangan." },
+            { tanya: "Dari long shot, gambar berpindah ke close up wajah. Apa pengaruhnya bagi penonton?", pilihan: ["Merasa lebih dekat dengan tokoh", "Merasa tokohnya menjauh", "Lebih paham letak gedungnya"], alasan: "Makin rapat gambarnya, makin terasa dekat secara emosi." },
+            { tanya: "Mana yang paling menentukan ukuran gambar?", pilihan: ["Besarnya subjek di dalam bingkai", "Tinggi badan subjek", "Ukuran kamera yang dipakai"], alasan: "Ukuran gambar dinilai dari porsi subjek di dalam bingkai, bukan ukuran aslinya." }
+          ],
+          misi: { judul: "Close up satu ekspresi", perintah: "Potret wajah temanmu dengan ekspresi kaget, senang, atau sedih.", cek: ["Wajah memenuhi gambar", "Mata terlihat tajam", "Ekspresinya jelas"], menit: 3, garis: false }
+        },
+        {
+          nama: "Sudut kamera",
+          gambar: "sudut",
+          materi: "Tinggi rendahnya kamera mengubah kesan subjek. Orang yang sama bisa terlihat berkuasa atau terlihat lemah, hanya karena posisi kameranya pindah.",
+          soal: [
+            { tanya: "Tokoh pahlawan ingin dibuat terlihat besar dan kuat. Di mana kameranya diletakkan?", pilihan: ["Di bawah, mengarah ke atas", "Di atas, mengarah ke bawah", "Sejajar dengan mata"], alasan: "Itu low angle. Kamera yang mendongak membuat subjek tampak tinggi dan berkuasa." },
+            { tanya: "Adegan anak tersesat diambil dari atas supaya ia tampak kecil. Apa nama sudut itu?", pilihan: ["High angle", "Low angle", "Eye level"], alasan: "High angle melihat subjek dari atas, sehingga subjek tampak kecil atau tidak berdaya." },
+            { tanya: "Wawancara biasanya memakai kamera setinggi mata narasumber. Apa alasannya?", pilihan: ["Terasa wajar dan setara", "Narasumber tampak berkuasa", "Narasumber tampak lemah"], alasan: "Eye level meniru cara kita memandang lawan bicara." },
+            { tanya: "Kamu memotret anak kecil dengan sudut eye level. Apa yang harus kamu lakukan?", pilihan: ["Jongkok sampai setinggi matanya", "Berdiri dan menunduk", "Naik ke atas kursi"], alasan: "Eye level mengikuti tinggi mata subjek, bukan tinggi mata juru kamera." },
+            { tanya: "Juru kamera berbaring di lantai dan memotret gedung ke atas. Sudut apa yang ia pakai?", pilihan: ["Low angle", "High angle", "Eye level"], alasan: "Kamera berada di bawah dan mendongak, jadi ini low angle." },
+            { tanya: "Kamu ingin memperlihatkan susunan makanan di atas meja dari atas. Sudut mana yang cocok?", pilihan: ["High angle", "Low angle", "Eye level"], alasan: "Dari atas, letak setiap piring terlihat jelas." },
+            { tanya: "Satu tokoh diambil low angle, lawannya high angle. Apa kesan yang muncul?", pilihan: ["Tokoh pertama lebih berkuasa", "Keduanya setara", "Tokoh kedua lebih berkuasa"], alasan: "Low angle menguatkan, high angle mengecilkan, sehingga hubungan kuasanya terbaca." },
+            { tanya: "Apa yang berubah ketika kamera pindah dari high angle ke low angle?", pilihan: ["Kesan terhadap subjek", "Ukuran asli subjek", "Warna pakaian subjek"], alasan: "Subjeknya tetap sama. Yang berubah adalah cara penonton memandangnya." }
+          ],
+          misi: { judul: "Low angle yang gagah", perintah: "Jongkok, dongakkan kamera, lalu potret teman atau bangunan sekolah supaya tampak besar.", cek: ["Kamera lebih rendah dari subjek", "Subjek tampak besar", "Bagian atas subjek tidak terpotong"], menit: 3, garis: false }
+        },
+        {
+          nama: "Aturan sepertiga",
+          gambar: "sepertiga",
+          materi: "Bayangkan gambar dibagi tiga, mendatar dan tegak. Letakkan subjek di garis atau titik potongnya. Beri ruang kosong di arah pandangnya supaya gambar terasa lega.",
+          soal: [
+            { tanya: "Menurut aturan sepertiga, di mana bagian terpenting subjek sebaiknya diletakkan?", pilihan: ["Di dekat titik potong garis", "Tepat di tengah gambar", "Di pojok paling bawah"], alasan: "Empat titik potong garis adalah tempat yang kuat untuk menarik perhatian mata." },
+            { tanya: "Temanmu melihat ke kanan. Ruang kosong sebaiknya lebih banyak di sebelah mana?", pilihan: ["Kanan, di depan pandangannya", "Kiri, di belakang kepalanya", "Atas, di atas kepalanya"], alasan: "Ruang di depan arah pandang membuat penonton ikut melihat ke sana." },
+            { tanya: "Ada berapa titik potong pada garis bantu sepertiga?", pilihan: ["Empat", "Dua", "Sembilan"], alasan: "Dua garis mendatar dan dua garis tegak bertemu di empat titik." },
+            { tanya: "Kamu memotret sawah dengan langit yang indah. Di mana garis cakrawala diletakkan supaya langit menonjol?", pilihan: ["Di garis sepertiga bawah", "Di garis sepertiga atas", "Tepat di tengah"], alasan: "Cakrawala yang rendah memberi dua pertiga gambar untuk langit." },
+            { tanya: "Sepeda motor melaju ke kiri. Di mana motor sebaiknya ditempatkan?", pilihan: ["Di sisi kanan, ada ruang di kiri", "Di sisi kiri, mepet tepi", "Tepat di tepi bawah"], alasan: "Ruang di depan arah gerak memberi kesan motor punya jalan untuk melaju." },
+            { tanya: "Pada close up wajah, bagian mana yang sebaiknya berada di garis sepertiga atas?", pilihan: ["Mata", "Dagu", "Leher"], alasan: "Mata adalah pusat perhatian wajah, jadi letakkan di garis yang kuat." },
+            { tanya: "Kapan subjek boleh diletakkan tepat di tengah?", pilihan: ["Saat ingin menonjolkan simetri", "Tidak pernah boleh", "Hanya saat malam hari"], alasan: "Aturan sepertiga adalah panduan. Komposisi simetris justru kuat di tengah." },
+            { tanya: "Apa fungsi garis bantu (grid) di layar kamera?", pilihan: ["Membantu menata letak subjek", "Membuat foto lebih terang", "Ikut tercetak di hasil foto"], alasan: "Grid hanya alat bantu di layar dan tidak ikut terekam." }
+          ],
+          misi: { judul: "Subjek di garis sepertiga", perintah: "Minta temanmu melihat ke samping. Letakkan dia di garis kiri atau kanan, bukan di tengah.", cek: ["Subjek berada di garis sepertiga", "Ada ruang di arah pandangnya", "Gambar tidak miring"], menit: 3, garis: true }
+        },
+        {
+          nama: "Arah cahaya",
+          gambar: "cahaya",
+          materi: "Sebelum memotret, cari dulu dari mana cahayanya datang. Arah cahaya menentukan apakah wajah tampak datar, berdimensi, atau malah gelap.",
+          soal: [
+            { tanya: "Temanmu berdiri membelakangi jendela yang terang dan wajahnya jadi gelap. Cahaya datang dari mana?", pilihan: ["Belakang subjek", "Depan subjek", "Samping subjek"], alasan: "Cahaya dari belakang membuat latar terang dan wajah gelap. Kalau sengaja, hasilnya siluet." },
+            { tanya: "Arah cahaya mana yang paling menonjolkan bentuk dan tekstur?", pilihan: ["Samping", "Depan", "Sejajar lensa"], alasan: "Cahaya samping membuat satu sisi terang dan sisi lain berbayang, jadi bentuknya terasa." },
+            { tanya: "Wajah terlihat terang merata tetapi datar. Dari mana cahaya utamanya?", pilihan: ["Depan", "Samping", "Belakang"], alasan: "Cahaya depan menghapus bayangan, sehingga bentuk wajah kurang terasa." },
+            { tanya: "Wajah temanmu gelap karena ia membelakangi matahari. Apa cara termudah memperbaikinya?", pilihan: ["Memutar posisi temanmu", "Mundur beberapa langkah", "Memiringkan kamera"], alasan: "Dengan memutar posisi subjek, cahaya jatuh ke wajahnya." },
+            { tanya: "Kamu sengaja ingin membuat siluet. Bagaimana susunannya?", pilihan: ["Latar terang, subjek di depannya", "Latar gelap, subjek disinari depan", "Subjek dan latar sama terang"], alasan: "Siluet muncul saat latar jauh lebih terang daripada subjek." },
+            { tanya: "Pukul 12 siang, matahari tepat di atas kepala. Apa masalah pada wajah?", pilihan: ["Bayangan gelap di bawah mata", "Wajah menjadi siluet penuh", "Wajah terang merata"], alasan: "Cahaya dari atas membuat rongga mata dan bawah hidung berbayang." },
+            { tanya: "Mengapa cahaya dari jendela yang teduh enak untuk memotret wajah?", pilihan: ["Cahayanya lembut", "Cahayanya sangat keras", "Cahayanya berkedip"], alasan: "Sumber cahaya yang lebar dan teduh membuat peralihan bayangan halus." },
+            { tanya: "Apa yang sebaiknya diperiksa pertama kali sebelum memotret orang?", pilihan: ["Arah datangnya cahaya", "Sisa memori HP", "Warna sepatu subjek"], alasan: "Cahaya menentukan tampilan wajah, jadi cari arahnya lebih dulu." }
+          ],
+          misi: { judul: "Potret cahaya samping", perintah: "Cari jendela, pintu, atau teras. Putar posisi temanmu sampai cahaya datang dari sampingnya.", cek: ["Satu sisi wajah lebih terang", "Wajah masih dikenali", "Latar tidak terlalu ramai"], menit: 4, garis: false }
+        },
+        {
+          nama: "Kedalaman gambar",
+          gambar: "kedalaman",
+          materi: "Layar itu datar. Supaya gambar terasa punya ruang, pakai garis yang mengarah ke subjek, atau letakkan benda di depan kamera sebagai latar depan.",
+          soal: [
+            { tanya: "Apa kegunaan garis lorong, pagar, atau tangga dalam sebuah gambar?", pilihan: ["Menuntun mata ke subjek", "Membuat gambar lebih terang", "Membuat wajah lebih tajam"], alasan: "Garis pemandu (leading lines) mengantar mata penonton menuju subjek." },
+            { tanya: "Daun yang buram di pinggir gambar, dekat dengan kamera, berfungsi sebagai apa?", pilihan: ["Latar depan", "Latar belakang", "Subjek utama"], alasan: "Latar depan (foreground) memberi lapisan, jadi gambar terasa dalam." },
+            { tanya: "Temanmu berdiri menempel di tembok dan gambarnya terasa datar. Apa yang bisa dilakukan?", pilihan: ["Menjauhkan dia dari tembok", "Merapatkan dia ke tembok", "Mengganti warna tembok"], alasan: "Jarak antara subjek dan latar menambah kesan ruang." },
+            { tanya: "Mana susunan lapisan gambar yang lengkap, dari dekat ke jauh?", pilihan: ["Latar depan, subjek, latar belakang", "Subjek, latar depan, latar belakang", "Latar belakang, subjek, latar depan"], alasan: "Tiga lapisan ini membuat mata merasakan jarak." },
+            { tanya: "Di ujung garis pemandu sebaiknya ada apa?", pilihan: ["Subjek", "Ruang kosong", "Tepi gambar"], alasan: "Garis membawa mata ke ujungnya, jadi letakkan hal terpenting di sana." },
+            { tanya: "Kamu memotret teman lewat celah daun. Apa pengaruh daun itu?", pilihan: ["Gambar terasa berlapis", "Teman tampak lebih tinggi", "Gambar menjadi datar"], alasan: "Daun menjadi latar depan yang membingkai subjek." },
+            { tanya: "Dua sisi lorong tampak menyempit dan bertemu di kejauhan. Apa yang dihasilkan?", pilihan: ["Kesan ruang yang dalam", "Kesan dinding yang rata", "Kesan gerakan cepat"], alasan: "Garis yang makin menyempit disebut perspektif, tanda kuat adanya jarak." },
+            { tanya: "Benda latar depan menutupi wajah subjek. Apa yang harus dilakukan?", pilihan: ["Geser kamera sampai wajah terlihat", "Biarkan, yang penting berlapis", "Tambah benda latar depan"], alasan: "Latar depan mendukung subjek, bukan menutupinya." }
+          ],
+          misi: { judul: "Garis yang menuntun mata", perintah: "Temukan lorong, pagar, atau deretan meja. Tempatkan temanmu di ujung garisnya.", cek: ["Ada garis yang jelas", "Garis mengarah ke subjek", "Subjek mudah ditemukan"], menit: 4, garis: false }
+        }
+      ]
+    },
+
+    /* ======================= TINGKAT 2 ======================= */
+    {
+      tema: "Kontrol Kamera",
+      pos: [
+        {
+          nama: "Kecepatan rana",
+          gambar: "rana",
+          materi: "Rana (shutter) mengatur berapa lama sensor menerima cahaya. Rana cepat membekukan gerak, rana lambat membuat gerak tampak buram. Di HP, rana otomatis menjadi cepat saat cahaya terang.",
+          soal: [
+            { tanya: "Kamu ingin air yang memercik tampak beku di udara. Kecepatan rana mana yang dipilih?", pilihan: ["1/1000 detik", "1/30 detik", "1 detik"], alasan: "Makin singkat rana terbuka, makin sedikit gerak yang terekam." },
+            { tanya: "Foto teman yang berlari hasilnya buram, padahal latarnya tajam. Apa penyebabnya?", pilihan: ["Rana terlalu lambat", "Rana terlalu cepat", "ISO terlalu rendah"], alasan: "Selama rana terbuka, temanmu sempat berpindah tempat." },
+            { tanya: "Apa yang terjadi pada cahaya kalau rana dibuat lebih cepat?", pilihan: ["Cahaya yang masuk berkurang", "Cahaya yang masuk bertambah", "Cahaya tidak berubah"], alasan: "Waktu terbuka lebih singkat, jadi gambar lebih gelap bila pengaturan lain tetap." },
+            { tanya: "Mana yang membiarkan cahaya masuk paling lama?", pilihan: ["1/30 detik", "1/250 detik", "1/1000 detik"], alasan: "1/30 detik adalah waktu yang paling panjang di antara ketiganya." },
+            { tanya: "Seluruh foto buram, termasuk benda yang diam. Apa yang paling mungkin terjadi?", pilihan: ["Kamera bergoyang saat memotret", "Subjek berlari terlalu cepat", "Cahaya terlalu terang"], alasan: "Kalau semuanya buram ke arah yang sama, kameranyalah yang bergerak." },
+            { tanya: "Untuk video 25 frame per detik dengan gerak yang wajar, rana mana yang umum dipakai?", pilihan: ["1/50 detik", "1/1000 detik", "1/8 detik"], alasan: "Patokannya kira-kira dua kali frame rate, yaitu 1/50 detik." },
+            { tanya: "Kamu ingin lampu kendaraan di malam hari menjadi garis panjang. Apa yang dibutuhkan?", pilihan: ["Rana lambat dan tripod", "Rana cepat tanpa tripod", "Rana cepat dan ISO tinggi"], alasan: "Rana yang terbuka lama merekam jejak lampu, tripod menjaga latar tetap tajam." },
+            { tanya: "Kamera HP memilih rana otomatis. Di mana gerak paling mudah dibekukan?", pilihan: ["Di lapangan yang terang", "Di kelas yang redup", "Di gudang yang gelap"], alasan: "Cahaya yang banyak membuat HP bisa memakai rana cepat." }
+          ],
+          misi: { judul: "Bekukan satu gerakan", perintah: "Di tempat terang, potret temanmu tepat saat melompat kecil, melempar bola, atau mengibaskan rambut.", cek: ["Gerakannya tampak beku", "Wajah atau badan tidak buram", "Saatnya tepat di puncak gerak"], menit: 4, garis: false }
+        },
+        {
+          nama: "Bukaan dan ruang tajam",
+          gambar: "bukaan",
+          materi: "Bukaan (aperture) adalah lubang lensa. Angka f kecil berarti lubang besar dan latar lebih buram. Bukaan kamera HP biasanya tetap, jadi dekatkan kamera ke subjek dan jauhkan latarnya.",
+          soal: [
+            { tanya: "Mana bukaan yang paling besar?", pilihan: ["f/1.8", "f/8", "f/16"], alasan: "Makin kecil angka f, makin besar lubang lensanya." },
+            { tanya: "Kamu ingin wajah tajam dan latar buram. Bukaan mana yang dipilih?", pilihan: ["f/2", "f/11", "f/22"], alasan: "Bukaan besar membuat ruang tajam sempit, sehingga latar menjadi buram." },
+            { tanya: "Foto satu kelas harus tajam dari baris depan sampai belakang. Bukaan mana yang cocok?", pilihan: ["f/8", "f/1.4", "f/2"], alasan: "Bukaan kecil memperluas ruang tajam sehingga semua baris tajam." },
+            { tanya: "Apa yang dimaksud ruang tajam (depth of field)?", pilihan: ["Jarak yang tampak tajam di gambar", "Ukuran ruangan tempat memotret", "Jumlah piksel pada sensor"], alasan: "Ruang tajam adalah daerah di depan dan belakang titik fokus yang masih tajam." },
+            { tanya: "Kamera HP sulit membuat latar buram. Apa cara paling mudah?", pilihan: ["Dekatkan kamera ke subjek", "Mundur sejauh mungkin", "Tempelkan subjek ke latar"], alasan: "Makin dekat fokusnya, makin sempit ruang tajamnya." },
+            { tanya: "Apa yang terjadi bila bukaan diubah dari f/2 ke f/8 tanpa mengubah yang lain?", pilihan: ["Gambar menjadi lebih gelap", "Gambar menjadi lebih terang", "Latar menjadi lebih buram"], alasan: "Lubang lensa mengecil, jadi cahaya yang masuk berkurang." },
+            { tanya: "Mengapa latar yang buram berguna untuk wawancara?", pilihan: ["Perhatian tertuju ke narasumber", "Suara narasumber lebih jelas", "Gambar menjadi lebih lebar"], alasan: "Latar yang lembut tidak bersaing dengan wajah narasumber." },
+            { tanya: "Latar masih tajam walau bukaannya sudah besar. Apa yang bisa diubah?", pilihan: ["Jauhkan subjek dari latar", "Dekatkan subjek ke latar", "Matikan lampu ruangan"], alasan: "Makin jauh latar dari titik fokus, makin buram tampilannya." }
+          ],
+          misi: { judul: "Benda tajam, latar buram", perintah: "Pilih benda kecil seperti bunga, kunci, atau pulpen. Dekatkan kamera sampai latarnya buram.", cek: ["Benda terlihat tajam", "Latar tampak buram", "Latar berjarak dari benda"], menit: 4, garis: false }
+        },
+        {
+          nama: "ISO dan cahaya redup",
+          gambar: "iso",
+          materi: "ISO mengatur seberapa kuat sinyal cahaya diperkuat. ISO tinggi membantu di tempat gelap, tetapi memunculkan bintik (noise). Tambah cahaya dulu, baru naikkan ISO.",
+          soal: [
+            { tanya: "Foto di ruang gelap penuh bintik kasar. Apa penyebab yang paling mungkin?", pilihan: ["ISO terlalu tinggi", "ISO terlalu rendah", "Lensa terlalu lebar"], alasan: "Penguatan sinyal yang besar ikut memperkuat gangguan, yaitu noise." },
+            { tanya: "Kamu memotret di lapangan yang terik. ISO berapa yang cocok?", pilihan: ["ISO 100", "ISO 3200", "ISO 12800"], alasan: "Cahaya sudah banyak, jadi ISO rendah memberi gambar paling bersih." },
+            { tanya: "Ruangan redup dan gambar terlalu gelap. Apa yang sebaiknya dicoba lebih dulu?", pilihan: ["Menambah atau mendekati cahaya", "Menaikkan ISO setinggi mungkin", "Mempercepat rana"], alasan: "Cahaya tambahan memperbaiki gambar tanpa menambah noise." },
+            { tanya: "ISO diubah dari 100 ke 200. Apa pengaruhnya pada terang gambar?", pilihan: ["Dua kali lebih terang", "Setengahnya", "Tidak berubah"], alasan: "Setiap ISO digandakan, terang gambar naik satu stop atau dua kali lipat." },
+            { tanya: "Tiga pengaturan mana yang membentuk segitiga eksposur?", pilihan: ["ISO, bukaan, dan rana", "ISO, fokus, dan zoom", "Bukaan, warna, dan zoom"], alasan: "Ketiganya bersama-sama menentukan terang gelapnya gambar." },
+            { tanya: "Mengapa tangan harus lebih stabil saat memotret di tempat redup?", pilihan: ["HP memakai rana lebih lambat", "HP memakai rana lebih cepat", "Lensa HP menjadi lebih berat"], alasan: "Kamera menunggu cahaya lebih lama, sehingga goyangan mudah terekam." },
+            { tanya: "Bagaimana cara memegang HP agar stabil tanpa tripod?", pilihan: ["Dua tangan, siku rapat ke badan", "Satu tangan, lengan lurus", "Dua tangan di atas kepala"], alasan: "Siku yang menempel membuat badan berfungsi sebagai penyangga." },
+            { tanya: "Apa yang terjadi bila ISO diturunkan dan pengaturan lain tetap?", pilihan: ["Lebih gelap dan lebih bersih", "Lebih terang dan lebih bersih", "Lebih gelap dan lebih berbintik"], alasan: "Penguatan sinyal berkurang, begitu pula noise yang terlihat." }
+          ],
+          misi: { judul: "Potret di tempat redup", perintah: "Cari ruang yang redup dengan satu sumber cahaya. Sandarkan badanmu, lalu potret teman atau benda.", cek: ["Subjek terkena cahaya yang ada", "Gambar tidak goyang", "Bintik tidak mengganggu"], menit: 4, garis: false }
+        },
+        {
+          nama: "Suhu warna",
+          gambar: "suhu",
+          materi: "Setiap cahaya punya warna, diukur dalam Kelvin. Lampu pijar sekitar 3200 K tampak jingga, siang hari sekitar 5600 K tampak netral. White balance menyesuaikan kamera agar putih terlihat putih.",
+          soal: [
+            { tanya: "Kertas putih tampak jingga di foto. Pengaturan apa yang perlu diperbaiki?", pilihan: ["White balance", "Kecepatan rana", "Bukaan"], alasan: "White balance mengatur supaya warna putih tetap putih di bawah cahaya apa pun." },
+            { tanya: "Cahaya siang hari yang cerah kira-kira berapa Kelvin?", pilihan: ["5600 K", "3200 K", "1800 K"], alasan: "Cahaya siang umumnya dipatok sekitar 5500 sampai 5600 K." },
+            { tanya: "Lampu pijar 3200 K terlihat berwarna apa dibanding cahaya siang?", pilihan: ["Lebih jingga", "Lebih biru", "Lebih hijau"], alasan: "Angka Kelvin yang rendah berarti warna cahaya lebih hangat." },
+            { tanya: "Adegan rumah yang hangat dan akrab cocok memakai nuansa warna apa?", pilihan: ["Kuning jingga", "Biru pucat", "Abu-abu kebiruan"], alasan: "Warna hangat biasa dikaitkan dengan rasa nyaman dan dekat." },
+            { tanya: "Film ingin memberi kesan dingin dan sepi. Nuansa warna mana yang dipilih?", pilihan: ["Kebiruan", "Kejinggaan", "Kekuningan"], alasan: "Warna dingin membantu membangun rasa jarak dan kesepian." },
+            { tanya: "Wajah disinari jendela dari kiri dan lampu pijar dari kanan. Apa masalahnya?", pilihan: ["Dua warna cahaya bercampur", "Cahaya terlalu sedikit", "Ruang tajam terlalu sempit"], alasan: "Suhu warna yang berbeda membuat satu sisi biru dan sisi lain jingga." },
+            { tanya: "Alat sederhana apa yang dipakai untuk mengatur white balance manual?", pilihan: ["Kertas putih polos", "Cermin kecil", "Kain hitam"], alasan: "Kamera memakai kertas putih sebagai acuan warna netral." },
+            { tanya: "Mengapa cahaya menjelang matahari terbenam disukai pembuat film?", pilihan: ["Hangat dan lembut", "Sangat terang dan keras", "Berwarna biru pekat"], alasan: "Matahari yang rendah memberi cahaya hangat dengan bayangan panjang yang lembut." }
+          ],
+          misi: { judul: "Suasana dari warna cahaya", perintah: "Cari cahaya yang warnanya terasa, hangat atau dingin. Potret teman atau benda dengan suasana itu.", cek: ["Warna cahaya jelas terasa", "Suasananya hangat atau dingin", "Subjek tetap terlihat"], menit: 4, garis: false }
+        },
+        {
+          nama: "Panjang fokus lensa",
+          gambar: "lensa",
+          materi: "Lensa lebar memuat banyak ruang dan membuat latar tampak jauh. Lensa tele mempersempit pandangan dan membuat latar terasa dekat. Coba pilihan kamera dan zoom di layar saat memotret.",
+          soal: [
+            { tanya: "Kamu berada di ruang kelas sempit dan ingin seluruh ruang terlihat. Lensa mana yang dipakai?", pilihan: ["Lensa lebar", "Lensa tele", "Lensa makro"], alasan: "Lensa lebar punya sudut pandang luas, jadi ruang sempit pun muat." },
+            { tanya: "Wajah yang dipotret sangat dekat dengan lensa lebar biasanya tampak bagaimana?", pilihan: ["Hidung tampak membesar", "Wajah tampak lebih pipih", "Latar tampak menempel"], alasan: "Benda yang paling dekat dibesarkan, sehingga proporsi wajah berubah." },
+            { tanya: "Mana yang termasuk lensa tele pada kamera full frame?", pilihan: ["200 mm", "24 mm", "16 mm"], alasan: "Makin besar angka milimeternya, makin sempit sudut pandangnya." },
+            { tanya: "Apa pengaruh lensa tele pada latar belakang?", pilihan: ["Latar tampak lebih dekat", "Latar tampak lebih jauh", "Latar hilang sama sekali"], alasan: "Karena dipotret dari jauh, jarak antara subjek dan latar seolah memendek." },
+            { tanya: "Kamu merekam lomba dari tribun dan tidak boleh mendekat. Lensa mana yang membantu?", pilihan: ["Tele", "Lebar", "Ultra lebar"], alasan: "Tele memperbesar subjek yang jauh." },
+            { tanya: "Apa beda zoom optik dan zoom digital?", pilihan: ["Zoom digital hanya memotong gambar", "Zoom optik hanya memotong gambar", "Keduanya sama persis"], alasan: "Zoom digital memperbesar potongan gambar sehingga mutunya turun." },
+            { tanya: "Kamu ingin wajah tampak alami di HP yang hanya punya lensa lebar. Apa caranya?", pilihan: ["Mundur sedikit, lalu zoom", "Menempelkan HP ke wajah", "Memakai lensa ultra lebar"], alasan: "Jarak memotret yang lebih jauh menjaga proporsi wajah." },
+            { tanya: "Angka 35 mm atau 85 mm pada lensa menunjukkan apa?", pilihan: ["Panjang fokus", "Lebar bukaan", "Berat lensa"], alasan: "Panjang fokus menentukan sudut pandang lensa." }
+          ],
+          misi: { judul: "Ruang luas dengan lensa lebar", perintah: "Pilih kamera paling lebar di HP-mu. Potret temanmu di dalam ruang yang tampak luas.", cek: ["Ruangnya tampak luas", "Subjek tetap mudah ditemukan", "Garis tegak tidak miring"], menit: 4, garis: true }
+        }
+      ]
+    },
+
+    /* ======================= TINGKAT 3 ======================= */
+    {
+      tema: "Bercerita dengan Gambar",
+      pos: [
+        {
+          nama: "Shot pembuka",
+          gambar: "pembuka",
+          materi: "Establishing shot memperkenalkan tempat dan suasana sebelum cerita berjalan. Setelah itu gambar merapat: medium shot untuk kegiatan, close up untuk perasaan.",
+          soal: [
+            { tanya: "Apa tugas utama establishing shot?", pilihan: ["Memperkenalkan tempat cerita", "Menunjukkan air mata tokoh", "Menutup cerita dengan kejutan"], alasan: "Penonton perlu tahu di mana mereka berada sebelum mengikuti tokohnya." },
+            { tanya: "Cerita pindah dari sekolah ke rumah sakit. Shot apa yang membantu penonton memahaminya?", pilihan: ["Gambar lebar gedung rumah sakit", "Close up sepatu tokoh", "Close up wajah dokter"], alasan: "Setiap pindah lokasi, gambar lebar mencegah penonton bingung." },
+            { tanya: "Urutan klasik mana yang memperkenalkan sebuah adegan secara bertahap?", pilihan: ["Lebar, medium, close up", "Close up, close up, close up", "Medium, hitam, medium"], alasan: "Gambar merapat bertahap dari tempat, ke kegiatan, lalu ke perasaan." },
+            { tanya: "Sutradara membuka adegan langsung dengan close up tangan gemetar. Apa pengaruhnya?", pilihan: ["Penonton menjadi penasaran", "Penonton langsung tahu lokasinya", "Penonton melihat seluruh ruang"], alasan: "Menunda informasi tempat bisa dipakai untuk membangun rasa ingin tahu." },
+            { tanya: "Mana yang paling cocok menjadi establishing shot cerita di bengkel sekolah?", pilihan: ["Bengkel penuh alat dan siswa", "Satu baut di atas meja", "Mata siswa yang fokus"], alasan: "Gambar itu sekaligus menunjukkan tempat, kegiatan, dan orangnya." },
+            { tanya: "Tanda waktu apa yang bisa disisipkan di shot pembuka tanpa tulisan?", pilihan: ["Langit senja", "Nama tokoh utama", "Judul lagu"], alasan: "Cahaya langit langsung memberi tahu waktu kejadian." },
+            { tanya: "Mengapa establishing shot biasanya ditahan beberapa detik?", pilihan: ["Memberi waktu mengenali tempat", "Memberi waktu kamera dingin", "Supaya suara lebih keras"], alasan: "Gambar lebar memuat banyak informasi, jadi mata perlu waktu." },
+            { tanya: "Apa yang sebaiknya dihindari pada establishing shot?", pilihan: ["Lokasi sulit dikenali", "Langit yang terlihat", "Gambar yang lebar"], alasan: "Kalau tempatnya tidak terbaca, tugas shot ini gagal." }
+          ],
+          misi: { judul: "Pembuka cerita di sekolah", perintah: "Bayangkan film tentang sekolahmu. Buat satu gambar lebar yang langsung memberi tahu tempat dan waktunya.", cek: ["Tempatnya langsung dikenali", "Suasana atau waktunya terasa", "Ada tanda kehidupan atau kegiatan"], menit: 5, garis: true }
+        },
+        {
+          nama: "Garis 180 derajat",
+          gambar: "lawan",
+          materi: "Saat dua orang berbicara, bayangkan garis lurus di antara mereka. Jaga kamera di satu sisi garis supaya arah pandang keduanya tetap saling berhadapan. Over the shoulder memotret lewat bahu lawan bicara.",
+          soal: [
+            { tanya: "Apa yang terjadi bila kamera melewati garis 180 derajat?", pilihan: ["Arah pandang tokoh tertukar", "Gambar menjadi gelap", "Suara menjadi tidak sinkron"], alasan: "Dua tokoh tampak melihat ke arah yang sama, sehingga penonton bingung." },
+            { tanya: "Garis 180 derajat ditarik dari mana ke mana?", pilihan: ["Dari satu tokoh ke tokoh lainnya", "Dari kamera ke lampu", "Dari lantai ke langit-langit"], alasan: "Garis khayal ini mengikuti hubungan pandang antara dua tokoh." },
+            { tanya: "Shot over the shoulder memperlihatkan apa?", pilihan: ["Wajah tokoh lewat bahu lawannya", "Bahu tokoh dari depan", "Dua tokoh dari kejauhan"], alasan: "Bahu di depan menjadi latar depan, wajah lawan bicara menjadi pusat." },
+            { tanya: "Pada shot pertama Ani melihat ke kanan. Di shot berikutnya, Budi lawan bicaranya sebaiknya melihat ke mana?", pilihan: ["Kiri", "Kanan", "Atas"], alasan: "Arah yang berlawanan membuat keduanya terasa saling memandang." },
+            { tanya: "Mengapa over the shoulder terasa lebih akrab daripada close up sendirian?", pilihan: ["Lawan bicaranya ikut terlihat", "Wajahnya tampak lebih kecil", "Latarnya selalu gelap"], alasan: "Kehadiran bahu mengingatkan bahwa ada dua orang dalam ruang yang sama." },
+            { tanya: "Bagaimana cara aman berpindah ke sisi lain garis?", pilihan: ["Kamera bergerak tanpa terpotong", "Memotong gambar mendadak", "Mematikan lampu lebih dulu"], alasan: "Kalau penonton ikut melihat perpindahannya, mereka tidak kehilangan arah." },
+            { tanya: "Dalam over the shoulder, titik fokus sebaiknya di mana?", pilihan: ["Wajah yang menghadap kamera", "Bahu di latar depan", "Dinding di belakang"], alasan: "Perhatian penonton harus jatuh pada tokoh yang wajahnya terlihat." },
+            { tanya: "Sepak bola di televisi direkam dari satu sisi lapangan. Apa alasannya?", pilihan: ["Arah serangan tidak membingungkan", "Rumput tampak lebih hijau", "Penonton lebih sedikit"], alasan: "Aturan 180 derajat menjaga arah gerak tiap tim tetap sama." }
+          ],
+          misi: { judul: "Percakapan lewat bahu", perintah: "Minta dua teman saling berhadapan. Potret wajah satu teman lewat bahu teman lainnya.", cek: ["Bahu terlihat di latar depan", "Wajah lawan bicara jelas", "Arah pandangnya ke lawan bicara"], menit: 5, garis: false }
+        },
+        {
+          nama: "Insert dan detail",
+          gambar: "insert",
+          materi: "Insert adalah gambar dekat sebuah benda atau gerakan kecil yang penting bagi cerita. Tangan yang ragu di gagang pintu bisa bercerita lebih banyak daripada dialog.",
+          soal: [
+            { tanya: "Mana contoh insert shot?", pilihan: ["Close up jari menekan bel", "Gambar lebar halaman sekolah", "Dua tokoh berjalan menjauh"], alasan: "Insert menyorot benda atau gerakan kecil yang penting." },
+            { tanya: "Tokoh menerima pesan yang mengubah cerita. Shot apa yang dibutuhkan penonton?", pilihan: ["Insert layar HP-nya", "Gambar lebar gedung", "Insert sepatunya"], alasan: "Penonton perlu membaca pesan yang sama dengan tokoh." },
+            { tanya: "Apa yang membuat sebuah insert layak dipakai?", pilihan: ["Bendanya penting bagi cerita", "Bendanya mahal", "Bendanya berwarna terang"], alasan: "Penonton menganggap benda yang disorot pasti punya arti." },
+            { tanya: "Tanpa menampilkan wajah, bagaimana menunjukkan tokoh sedang gugup?", pilihan: ["Jari mengetuk-ngetuk meja", "Tangan memegang buku dengan tenang", "Kaki berdiri diam"], alasan: "Gerakan kecil berulang adalah tanda kegelisahan yang mudah dibaca." },
+            { tanya: "Cangkir disorot dekat di awal film. Apa yang diharapkan penonton?", pilihan: ["Cangkir itu berperan nanti", "Film segera selesai", "Lokasi akan berpindah"], alasan: "Sorotan adalah janji. Detail yang tidak dipakai membuat penonton kecewa." },
+            { tanya: "Apa kegunaan insert saat penyuntingan?", pilihan: ["Menutupi sambungan gambar", "Memperbaiki suara yang pecah", "Menambah jumlah piksel"], alasan: "Insert bisa disisipkan di antara dua gambar yang sambungannya kurang mulus." },
+            { tanya: "Latar pada insert sebaiknya bagaimana?", pilihan: ["Sederhana dan tidak mengganggu", "Ramai dan penuh tulisan", "Lebih tajam dari bendanya"], alasan: "Mata harus langsung menemukan detail yang dimaksud." },
+            { tanya: "Posisi gelas di insert berbeda dengan di gambar lebar. Masalah apa ini?", pilihan: ["Kesinambungan (continuity)", "White balance", "Kedalaman gambar"], alasan: "Letak benda harus sama di setiap shot supaya adegan terasa menyambung." }
+          ],
+          misi: { judul: "Tangan yang bercerita", perintah: "Potret tangan temanmu melakukan satu hal yang punya arti, misalnya menggenggam surat atau ragu membuka pintu.", cek: ["Hanya detail penting yang terlihat", "Perasaannya terbaca tanpa wajah", "Latarnya sederhana"], menit: 4, garis: false }
+        },
+        {
+          nama: "Cahaya dan suasana",
+          gambar: "suasana",
+          materi: "High key memakai cahaya terang merata dan terasa ceria. Low key memakai banyak bayangan dan terasa tegang. Dasarnya tiga lampu: key sebagai utama, fill pengisi bayangan, dan back pemisah dari latar.",
+          soal: [
+            { tanya: "Adegan misteri dengan banyak bayangan pekat memakai pencahayaan apa?", pilihan: ["Low key", "High key", "Cahaya merata"], alasan: "Low key membiarkan sebagian besar gambar gelap sehingga terasa tegang." },
+            { tanya: "Iklan sabun bayi yang cerah biasanya memakai pencahayaan apa?", pilihan: ["High key", "Low key", "Siluet"], alasan: "High key terang dan minim bayangan, jadi terasa bersih dan ceria." },
+            { tanya: "Lampu mana yang menjadi sumber cahaya utama?", pilihan: ["Key light", "Fill light", "Back light"], alasan: "Key light paling kuat dan menentukan arah bayangan." },
+            { tanya: "Apa tugas fill light?", pilihan: ["Melembutkan bayangan", "Memberi garis cahaya di rambut", "Menerangi dinding belakang"], alasan: "Fill mengisi sisi gelap yang tidak terkena key light." },
+            { tanya: "Rambut hitam tokoh menyatu dengan latar gelap. Lampu mana yang perlu ditambah?", pilihan: ["Back light", "Fill light", "Key light"], alasan: "Back light memberi garis terang di tepi rambut dan bahu." },
+            { tanya: "Kamu tidak punya lampu pengisi. Benda apa yang bisa menggantikannya?", pilihan: ["Karton atau styrofoam putih", "Kain hitam", "Kaca jendela gelap"], alasan: "Permukaan putih memantulkan cahaya ke sisi yang berbayang." },
+            { tanya: "Cahaya senter dari bawah dagu memberi kesan apa?", pilihan: ["Seram", "Ceria", "Netral"], alasan: "Cahaya dari bawah jarang kita temui, sehingga wajah terlihat ganjil." },
+            { tanya: "Apa yang terjadi bila fill light dimatikan?", pilihan: ["Kontras wajah bertambah", "Kontras wajah berkurang", "Wajah terang merata"], alasan: "Sisi gelap tidak lagi terisi, sehingga beda terang dan gelap makin besar." }
+          ],
+          misi: { judul: "Satu wajah, suasana tegang", perintah: "Pakai satu sumber cahaya, misalnya jendela atau senter HP lain. Buat sebagian wajah temanmu tenggelam dalam bayangan.", cek: ["Bayangannya jelas", "Suasana tegang atau misterius", "Minimal satu mata terlihat"], menit: 5, garis: false }
+        },
+        {
+          nama: "Blocking dan lapisan",
+          gambar: "lapisan",
+          materi: "Blocking adalah pengaturan posisi tokoh di dalam ruang. Jarak dan ukuran tokoh di gambar menunjukkan hubungan mereka, siapa yang kuat, siapa yang tersisih, tanpa perlu dialog.",
+          soal: [
+            { tanya: "Apa yang diatur dalam blocking?", pilihan: ["Posisi dan gerak tokoh", "Volume suara tokoh", "Harga sewa lokasi"], alasan: "Blocking merancang di mana tokoh berada dan bagaimana mereka bergerak." },
+            { tanya: "Dua sahabat sedang bertengkar. Posisi mana yang menggambarkannya?", pilihan: ["Berjauhan dan saling membelakangi", "Duduk rapat bersebelahan", "Berpelukan di tengah"], alasan: "Jarak fisik dibaca penonton sebagai jarak perasaan." },
+            { tanya: "Satu tokoh besar di depan, satu lagi kecil di belakang. Siapa yang terasa lebih berkuasa?", pilihan: ["Tokoh yang di depan", "Tokoh yang di belakang", "Keduanya sama kuat"], alasan: "Tokoh yang mengisi lebih banyak bingkai cenderung terasa dominan." },
+            { tanya: "Bagaimana menunjukkan satu siswa dikucilkan dari kelompoknya?", pilihan: ["Beri ruang kosong di sekitarnya", "Tempatkan dia di tengah kelompok", "Samakan jarak semua siswa"], alasan: "Ruang kosong memisahkan dia dari kelompok secara visual." },
+            { tanya: "Semua tokoh berjajar rata di tembok. Apa kelemahannya?", pilihan: ["Gambar datar, hubungan tidak terbaca", "Gambar terlalu dalam", "Tokoh terlalu berjauhan"], alasan: "Tanpa beda jarak, tidak ada petunjuk siapa yang penting." },
+            { tanya: "Tokoh dipotret di balik jeruji jendela. Kesan apa yang muncul?", pilihan: ["Terkurung", "Bebas", "Berkuasa"], alasan: "Bingkai di dalam bingkai bisa menekan tokoh secara visual." },
+            { tanya: "Tokoh duduk, lalu berdiri saat melawan atasannya. Apa arti perubahan itu?", pilihan: ["Keberaniannya naik", "Ia mulai mengantuk", "Ia menyerah"], alasan: "Perubahan tinggi badan di gambar menandai perubahan kuasa." },
+            { tanya: "Dalam gambar berlapis, bagaimana penonton tahu harus melihat siapa?", pilihan: ["Dari fokus dan cahaya", "Dari nama di naskah", "Dari urutan kedatangan pemain"], alasan: "Mata mencari bagian yang paling tajam dan paling terang." }
+          ],
+          misi: { judul: "Dua tokoh, satu konflik", perintah: "Atur dua teman pada jarak berbeda dari kamera. Buat penonton langsung paham hubungan mereka.", cek: ["Dua tokoh di lapisan berbeda", "Hubungan mereka terbaca", "Tidak ada tokoh yang saling menutupi"], menit: 5, garis: false }
+        }
+      ]
+    }
+  ]
+};
+</script>
+<!-- ================= BATAS. Di bawah ini adalah mesin aplikasi, tidak perlu diubah. ================= -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#E8EEF3">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rally Foto">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/ikon-192.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<title>Rally Foto</title>
+<style>
+@font-face{font-family:Overpass;src:url(data:font/woff2;base64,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) format("woff2");font-weight:100 900}
+:root{--ink:#14233b;--soft:#4c5b73;--line:#c3ced9;--bg:#e8eef3;--kuning:#ffc61a;--biru:#1d4fd1;--hijau:#0b7a53;--merah:#c8281f}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font:400 18px/1.45 Overpass,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100dvh;overscroll-behavior-y:contain}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button,label,h1,h2,.pelat,.timer{user-select:none;-webkit-user-select:none}
+:focus-visible{outline:3px solid var(--biru);outline-offset:3px}
+h1:focus,h2:focus{outline:0}
+h1{font-size:33px;line-height:1.1;font-weight:850;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:24px;line-height:1.2;font-weight:800;text-wrap:balance}
+.hal{max-width:480px;margin:0 auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column}
+.bawah{margin-top:auto;padding-top:22px;display:grid;gap:10px}
+.tombol{width:100%;min-height:56px;padding:13px 18px 10px;border:0;border-radius:8px;background:var(--biru);color:#fff;font-size:20px;font-weight:700;line-height:1.2}
+.tombol:active{transform:translateY(2px)}
+.tombol:disabled{opacity:.55}
+.dua{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.kecil{font-size:16px;color:var(--soft);line-height:1.4}
+.pesan{background:#fff;border-left:6px solid var(--merah);padding:12px 14px 10px;font-weight:600;line-height:1.35}
+.pesan:empty{display:none}
+.coba{background:var(--ink);color:#fff;text-align:center;font-size:15px;padding:8px 14px 5px}
+
+/* pelat nomor rally */
+.pelat{background:var(--kuning);border:4px solid var(--ink);border-radius:14px;padding:14px 18px 8px;position:relative;text-align:center;margin-bottom:20px}
+.pelat::before,.pelat::after{content:"";position:absolute;top:10px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.pelat::before{left:10px}.pelat::after{right:10px}
+.pelat h1{font-size:23px}
+.pelat .no{font-size:clamp(118px,39vw,172px);font-weight:900;line-height:.86;letter-spacing:-.045em;padding-top:.14em;font-variant-numeric:tabular-nums}
+.pelat .siapa{border-top:4px solid var(--ink);margin:0 -18px;padding:9px 14px 2px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.form{display:grid;grid-template-columns:1fr 96px;gap:14px 12px}
+.form label{display:block;font-weight:600;font-size:16px}
+.form .penuh{grid-column:1/-1}
+.form input,.form select{display:block;width:100%;height:52px;margin-top:3px;padding:4px 12px 0;border:2px solid var(--ink);border-radius:6px;background:#fff;font-size:18px;font-weight:400}
+
+/* buku rute */
+.rute{list-style:none;padding:0;margin:20px 0 0;background:#fff;border-radius:4px}
+.rute li{display:grid;grid-template-columns:58px 1fr 92px;min-height:92px;border-bottom:1px solid var(--line);align-items:center}
+.rute li:last-child{border:0}
+.rute .jalan{align-self:stretch;position:relative;display:grid;place-items:center}
+.rute .jalan::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:var(--line)}
+.rute li:first-child .jalan::before{top:50%}.rute li:last-child .jalan::before{bottom:50%}
+.rute li.lewat .jalan::before{background:var(--ink)}
+.rute .jalan b{position:relative;width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid var(--line);display:grid;place-items:center;font-weight:800;line-height:1;padding-top:4px;font-size:18px;color:var(--soft)}
+.rute .lewat .jalan b{background:var(--ink);border-color:var(--ink);color:#fff}
+.rute .kini .jalan b{background:var(--kuning);border-color:var(--ink);color:var(--ink)}
+.rute strong{display:block;font-weight:750;line-height:1.2;font-size:20px}
+.rute .kecil{font-size:15px}
+.rute li:not(.lewat):not(.kini) strong{color:var(--soft);font-weight:600}
+.cap{width:78px;height:78px;transform:rotate(-13deg);color:var(--merah);display:block}
+.cap.baru{animation:cap .45s cubic-bezier(.2,1.4,.4,1) .35s backwards}
+@keyframes cap{from{transform:rotate(8deg) scale(2.6);opacity:0}}
+
+/* kepala pos */
+.kepala{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kepala b{flex:none;background:var(--kuning);border:3px solid var(--ink);border-radius:7px;padding:7px 11px 2px;font-weight:850;font-size:20px;line-height:1.1}
+.kepala ol{flex:1;display:flex;list-style:none;padding:0;gap:5px;font-size:15px;line-height:1.2}
+.kepala li{flex:1;border-top:5px solid var(--line);padding-top:6px;color:var(--soft)}
+.kepala li.on{border-color:var(--ink);color:var(--ink);font-weight:700}
+
+/* gambar materi */
+.bidik{position:relative;background:var(--ink);margin:16px -18px 0;aspect-ratio:16/9;overflow:hidden}
+.bidik svg,.bidik>img{display:block;width:100%;height:100%;object-fit:cover}
+.pilih{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0 -18px;background:var(--ink)}
+.pilih button{border:0;background:none;color:#fff;min-height:50px;padding:8px 4px 4px;font-size:16px;font-weight:600;line-height:1.15;border-bottom:5px solid transparent}
+.pilih button[aria-pressed=true]{background:var(--kuning);color:var(--ink);font-weight:750}
+.ket{margin-top:12px;font-weight:600;min-height:3em}
+.teks{margin-top:8px}
+
+.jawab{display:grid;gap:10px;margin-top:20px}
+.jawab button{text-align:left;background:#fff;border:2px solid var(--ink);border-radius:8px;min-height:60px;padding:14px 14px 10px;font-size:18px;line-height:1.25;font-weight:600}
+.jawab button:disabled{cursor:default;border-color:var(--line);color:var(--soft)}
+.jawab button.ya{background:var(--hijau);border-color:var(--hijau);color:#fff}
+.jawab button.tidak{border-color:var(--merah);color:var(--merah);text-decoration:line-through}
+.bahas{margin-top:18px}.bahas h2.ya{color:var(--hijau)}.bahas h2.tidak{color:var(--merah)}
+
+.cek{list-style:none;padding:0;margin-top:14px;display:grid;gap:8px}
+.cek li{padding-left:32px;position:relative;line-height:1.3}
+.cek li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border:3px solid currentColor;border-radius:4px}
+.waktu{background:var(--kuning);border:4px solid var(--ink);border-radius:12px;display:flex;align-items:center;gap:14px;padding:12px 16px 6px;margin-top:20px;line-height:1.25}
+.waktu b{font-size:52px;font-weight:900;line-height:1;letter-spacing:-.03em}
+
+/* kamera */
+.kamera{position:fixed;inset:0;background:var(--ink);color:#fff;display:grid;grid-template:auto auto auto 1fr auto/1fr;overflow:hidden;z-index:5}
+.kamera .atas{display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;gap:12px}
+.kamera .atas span{font-weight:600;line-height:1.2}
+.timer{font-size:34px;font-weight:850;line-height:1;background:#fff;color:var(--ink);border-radius:7px;padding:9px 12px 2px;font-variant-numeric:tabular-nums}
+.timer.mepet{background:var(--merah);color:#fff}
+.layar{position:relative;width:100%;aspect-ratio:16/9;background:#000;overflow:hidden}
+.layar video,.layar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.layar .garis{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent calc(33.33% - 1px),#fff 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),#fff 0 calc(66.66% + 1px),transparent 0),linear-gradient(transparent calc(33.33% - 1px),#fff 0 calc(33.33% + 1px),transparent 0 calc(66.66% - 1px),#fff 0 calc(66.66% + 1px),transparent 0);opacity:.75}
+.kedip{position:absolute;inset:0;background:#fff;animation:kedip .25s forwards;pointer-events:none}
+@keyframes kedip{to{opacity:0}}
+.arah{padding:16px;overflow:auto}
+.arah .kecil{color:#c9d5e6;margin-top:14px}
+.kontrol{display:grid;grid-template-columns:1fr 84px 1fr;align-items:center;justify-items:center;padding:10px 14px calc(18px + env(safe-area-inset-bottom));gap:8px}
+.kontrol.tinjau{grid-template-columns:1fr 1.5fr;justify-items:stretch}
+.kontrol .tombol{font-size:18px}
+.kamera .dua{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.rana{width:80px;height:80px;border-radius:50%;border:5px solid #fff;background:#fff;box-shadow:inset 0 0 0 4px var(--ink)}
+.rana:active{background:var(--kuning)}
+.rana:disabled{opacity:.35}
+.sisi{border:0;background:none;color:#fff;font-weight:600;font-size:16px;padding:14px 8px;min-height:48px;line-height:1.15}
+.sisi[aria-pressed=true]{color:var(--kuning)}
+.tegak{display:none}
+@media (min-width:560px) and (max-height:500px) and (pointer:coarse){.tegak{position:fixed;inset:0;z-index:20;background:var(--kuning);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}.tegak i{width:56px;height:96px;border:6px solid var(--ink);border-radius:12px}}
+@media (min-width:481px){.kamera{left:50%;right:auto;width:480px;margin-left:-240px}}
+.layar.diri{aspect-ratio:3/4;width:min(100%,calc(58dvh*.75));margin:0 auto}
+.layar.cermin video{transform:scaleX(-1)}
+@media (max-height:700px){.rute strong{font-size:18px}.pelat h1{font-size:21px!important}.rute{margin-top:12px}.rute li{min-height:76px}.cap{width:66px;height:66px}h1{font-size:28px}.hal{padding-top:12px;padding-bottom:14px}.kepala{margin-bottom:10px}.bidik{margin-top:10px}body{font-size:17px}.ket{margin-top:9px}.bawah{padding-top:12px}.pelat .no{font-size:118px}.pelat{margin-bottom:12px}}
+.pelat h1{padding:0 14px}
+.orang{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center;margin-top:4px}.orang img{width:96px;aspect-ratio:3/4;object-fit:cover;border:4px solid var(--ink);border-radius:8px;display:block}.orang .besar{font-size:64px;font-weight:900;line-height:.9;letter-spacing:-.03em;padding-top:8px}
+.lensa{display:grid;gap:4px;padding:8px 14px 0;min-width:0}
+.lensa:empty{padding:0}
+.lensa div{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.lensa button{flex:none;border:2px solid #fff;background:none;color:#fff;border-radius:7px;min-height:44px;padding:7px 12px 4px;font-size:16px;font-weight:600;line-height:1.1}
+.lensa button[aria-pressed=true]{background:var(--kuning);border-color:var(--kuning);color:var(--ink)}
+.lensa label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-size:16px;font-weight:600;min-height:40px}
+.lensa input{width:100%;accent-color:var(--kuning);height:32px}
+.kamera .atas{padding-bottom:8px}
+@media (max-height:700px){.arah{padding:10px 16px}.arah h2{font-size:20px}.arah .cek{margin-top:9px;gap:5px;font-size:16px}.layar:not(.diri)~.arah .kecil{display:none}.kontrol{padding-top:4px;padding-bottom:12px}.rana{width:70px;height:70px}}
+.buka{border:2px solid var(--ink);background:#fff;border-radius:7px;min-height:48px;padding:8px 8px 4px;font-weight:700;font-size:16px;line-height:1.1;margin-right:10px}
+.tiga li{grid-template-columns:58px 1fr auto;padding:8px 0}.tiga .jalan{margin:-8px 0}.tiga .kecil{display:block;line-height:1.3;margin-top:2px}
+.cek li::before{box-sizing:border-box}
+@media (max-height:700px){.layar.diri{width:min(100%,calc(51dvh*.75))}.teks{line-height:1.36}.ket{line-height:1.36;min-height:2.72em}}
+.pasang{display:flex;gap:12px;align-items:center;background:#fff;border-radius:6px;padding:10px 12px;margin-top:16px;line-height:1.3;font-size:16px}
+.pasang[hidden]{display:none}.pasang span{flex:1}.pasang button{flex:none;border:0;border-radius:6px;background:var(--ink);color:#fff;min-height:44px;padding:8px 14px 5px;font-weight:700;font-size:16px}
+.pasang button.x{background:none;color:var(--soft);padding:8px 6px;font-weight:600}
+.kirim{display:flex;gap:12px;align-items:center;background:#fff;padding:14px 16px 10px;border-radius:4px;margin-top:16px;font-weight:600;line-height:1.3}
+.kirim i{flex:none;width:18px;height:18px;border-radius:50%;background:var(--kuning);border:3px solid var(--ink);margin-top:-4px}
+.kirim.beres i{background:var(--hijau);border-color:var(--hijau)}.kirim.galat i{background:var(--merah);border-color:var(--merah)}
+.album{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px}
+.album img,.album div div{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:3px}
+.album div div{background:var(--line);display:grid;place-items:center;font-size:15px;color:var(--soft)}
+.album p{font-size:14px;line-height:1.25;margin-top:5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="tegak"><i></i><h2>Tegakkan HP-mu</h2><p>Aplikasi ini dipakai dalam posisi potret. Fotomu tetap berformat lanskap.</p></div>
+<input type="file" id="ambil" accept="image/*" capture="environment" hidden>
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+if(typeof RALLY==='undefined'){app.innerHTML='<div class="hal"><p class="pesan">Bagian ISI RALLY FOTO di awal file tidak terbaca. Periksa koma atau tanda kutip yang hilang.</p></div>';return;}
+var R=RALLY,N=0,TK=null,$=function(s){return document.querySelector(s)};
+function h(t){return String(t).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+document.title=R.judul;
+
+/* ---------- simpanan di HP, supaya aman kalau halaman tertutup ---------- */
+var db=null,S=null;
+function bukaDb(){return new Promise(function(ok){try{var r=indexedDB.open('rally-foto',1);
+  r.onupgradeneeded=function(){r.result.createObjectStore('s')};r.onsuccess=function(){db=r.result;ok()};r.onerror=function(){ok()}}catch(e){ok()}})}
+function baca(){return new Promise(function(ok){if(!db)return ok(null);var q=db.transaction('s').objectStore('s').get('kini');q.onsuccess=function(){ok(q.result||null)};q.onerror=function(){ok(null)}})}
+function simpan(){if(!db)return;try{db.transaction('s','readwrite').objectStore('s').put(S,'kini')}catch(e){}}
+function acak(n){var a=[],i;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function baru(){return {v:3,diri:null,nama:'',absen:'',kelas:'',tahap:'daftar',t:0,tk:[]}}
+function pakai(t){S.t=t;TK=S.tk[t]||null;R=Object.assign({},RALLY,RALLY.tingkat[t]);N=R.pos.length}
+/* Pembagian soal untuk bank 8 soal, 2 soal per siswa. Tabel ini sudah dihitung untuk absen 1-40:
+   siswa yang selisih absennya 1 atau 2 tidak punya soal yang sama, dan dua siswa mana pun
+   paling banyak sama 4 dari 10 soal. Isi soalnya bergeser setiap hari. */
+var BAGI=['8p3lga2nh49lgm67ip1ckm76ibfo5j95h84nh0kq', 'dq0nj1ok7op2erael49gj3cf58q3kf9lfn0hk47i', 'b4ih0pi1ard49gl3ak1qn8h58m6g8o5fl57iph29', '47o2pe0ria1kc3jgo2bqeb2ofblf0nl47n6j7r3j', 'cfk0ep68mgl4g9q2goa1ibh2mr81ncf29r47ln1j'],PASANG=[];
+for(var pa=0;pa<8;pa++)for(var pb=pa+1;pb<8;pb++)PASANG.push([pa,pb]);
+function bagiSoal(n,k,absen,ip,hari){
+  if(k!==2||n!==8)return acak(n).slice(0,Math.min(k,n));
+  return PASANG[parseInt(BAGI[ip%5][(absen-1)%40],36)].map(function(x){return (x+hari)%8});
+}
+function mulaiTingkat(t){
+  var d=new Date(),hari=Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5);
+  S.tk[t]={i:0,mulai:Date.now(),tamat:0,pos:RALLY.tingkat[t].pos.map(function(p,ip){
+    var b=bagiSoal(p.soal.length,RALLY.soalPerPos,S.absen,ip,hari+t*3);if(Math.random()<.5)b.reverse();
+    return {q:0,jawab:[],soal:b.map(function(x){return p.soal[x]}),urut:b.map(function(x){return acak(p.soal[x].pilihan.length)}),batas:0,draf:null,foto:null,sisa:0,bawaan:false,jam:0,habis:false}})};
+  pakai(t);ke('peta');
+}
+function nilaiKuis(){var b=0,t=0,salah=[];TK.pos.forEach(function(p,i){p.soal.forEach(function(s,k){t++;if(p.jawab[k]===0)b++;else salah.push('pos '+(i+1)+' soal '+(k+1))})});return {b:b,t:t,n:t?Math.round(b/t*100):0,salah:salah.join(', ')}}
+
+/* ---------- gambar materi ---------- */
+function orang(x,y,s,o){o=o||{};var m=o.m||0; // titik 0,0 = telapak kaki, tinggi 100
+  return '<g transform="translate('+x+' '+y+') scale('+s+')">'+
+  '<path d="M-9-48h18l2 45h-9l-2-34-2 34h-9z" fill="#68768c"/><path d="M-11-3h9v3h-11zM2-3h9l2 3H2z" fill="#14233b"/>'+
+  '<path d="'+(o.a?'M-13-74q13-7 23 1v26h-20v-13l-3 13-5-2z':'M-13-74q13-7 26 0l5 27-5 2-3-13v13h-20v-13l-3 13-5-2z')+'" fill="#fff" stroke="#14233b" stroke-width=".8"/>'+
+  '<path d="M-1.6-75h3.2l1 14-2.6 4-2.6-4z" fill="#c8281f"/><path d="M-3.5-82h7v6q-3.500 3-7 0z" fill="#b87848"/>'+
+  '<ellipse cx="0" cy="-88" rx="8" ry="9.500" fill="#cf8f5c"/><path d="M-8.600-86q-2-13 8.600-13.500t8.600 13.500q-1-6-4.600-8-6 2-8 1.500-3 1.500-4.600 6.500z" fill="#1c1a22"/>'+
+  '<circle cx="'+(-3+m)+'" cy="-88" r="1" fill="#14233b"/><circle cx="'+(3+m)+'" cy="-88" r="1" fill="#14233b"/><path d="M'+(-4.600+m)+'-90.800q1.600-1 3.200 0M'+(1.400+m)+'-90.800q1.600-1 3.200 0" stroke="#1c1a22" stroke-width=".7" fill="none"/>'+
+  '<path d="M'+m+'-87v2.500" stroke="#9c6238" stroke-width=".7"/><path d="M'+(-2.400+m)+'-82.600q2.400 2 4.800 0" stroke="#7a2f22" stroke-width=".9" fill="none" stroke-linecap="round"/></g>'}
+var sekolahBg='<path fill="#a9d3ee" d="M0 0h320v180H0z"/><path fill="#f3f6f8" d="M12 48h206v102H12z"/><path fill="#c8573f" d="M2 48l18-20h190l18 20z"/><g fill="#5f86a8"><path d="M28 66h32v30H28zM74 66h32v30H74zM168 66h32v30h-32zM28 112h32v22H28zM74 112h32v22H74zM168 112h32v22h-32z"/></g><path fill="#7a5a43" d="M270 92h9v62h-9z"/><circle cx="274" cy="72" r="33" fill="#2f8a5b"/><path fill="#c9cfc4" d="M0 150h320v30H0z"/><path fill="#b3bbae" d="M0 150h320v3H0z"/>';
+var garis3='<path d="M106.700 0v180M213.300 0v180M0 60h320M0 120h320" stroke="#fff" stroke-width="1.500"/><g fill="#ffc61a" stroke="#14233b"><circle cx="106.700" cy="60" r="4"/><circle cx="213.300" cy="60" r="4"/><circle cx="106.700" cy="120" r="4"/><circle cx="213.300" cy="120" r="4"/></g>';
+function svg(i,vb){return '<svg viewBox="'+(vb||'0 0 320 180')+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+i+'</svg>'}
+function sudut(y,r){return svg('<path fill="#a9d3ee" d="M0 0h320v180H0z"/><path fill="#c9cfc4" d="M0 160h320v20H0z"/>'+orang(232,164,1.35)+
+  '<g transform="translate(72 '+y+') rotate('+r+')"><path d="M20 0L190-34v68z" fill="#ffc61a" opacity=".5"/><path d="M20 0h150" stroke="#14233b" stroke-width="1.500" stroke-dasharray="5 5"/><rect x="-22" y="-12" width="32" height="24" rx="3" fill="#14233b"/><path d="M10-7l11-4v22L10 7z" fill="#14233b"/><circle cx="-12" cy="-18" r="7" fill="#14233b"/><circle cx="3" cy="-18" r="7" fill="#14233b"/></g>')}
+function cahaya(j){
+  var bg=j==='b'?'#fff3c4':j==='d'?'#cfe0ec':'#8fa3b8',d='<path fill="'+bg+'" d="M0 0h320v180H0z"/>';
+  if(j==='b')d+='<path fill="#ffe07a" d="M70 0h180v180H70z"/><path d="M160 0v180M70 90h180" stroke="#fff" stroke-width="6"/>';
+  if(j==='s')d+='<path fill="#ffe07a" d="M0 10h40v130H0z"/><path fill="#fff3c4" opacity=".55" d="M40 10L175 40v140H40z"/>';
+  var o=orang(160,502,4.500);
+  d+='<defs><filter id="gelap"><feColorMatrix values=".2 0 0 0 .03 0 .2 0 0 .05 0 0 .2 0 .09 0 0 0 1 0"/></filter><filter id="redup"><feColorMatrix values=".38 0 0 0 .03 0 .38 0 0 .05 0 0 .42 0 .09 0 0 0 1 0"/></filter><clipPath id="kn"><path d="M163 0h157v180H163z"/></clipPath></defs>';
+  d+=j==='b'?'<g filter="url(#gelap)">'+o+'</g>':o;
+  if(j==='s')d+='<g clip-path="url(#kn)"><g filter="url(#redup)">'+o+'</g></g>';
+  
+  return svg(d)}
+var lorong='<path fill="#e6ebef" d="M0 0h320v180H0z"/><path fill="#f7d98a" d="M0 0l138 62v42L0 180z"/><path fill="#c9d6e0" d="M320 0L182 62v42l138 76z"/><path fill="#a9d3ee" d="M138 62h44v42h-44z"/><path fill="#9aa7b3" d="M0 180l138-76h44l138 76z"/><g fill="#7a5a43"><path d="M24 42l28 10v88l-28 15zM76 60l18 7v50l-18 10zM110 72l9 3v34l-9 5z"/></g><g fill="#5f86a8"><path d="M296 40l-28 11v38l28-7zM242 62l-18 7v25l18-4zM208 76l-9 3v17l9-2z"/></g>';
+var ILUS={
+ ukuran:[['Long shot','Seluruh badan dan tempatnya terlihat. Cocok untuk membuka adegan.','0 0 320 180'],['Medium shot','Dari kepala sampai pinggang. Cocok untuk orang berbicara.','85 34 150 84.400'],['Close up','Wajah memenuhi gambar. Cocok untuk menunjukkan emosi.','126 35 68 38.250']].map(function(a){return {n:a[0],k:a[1],vb:a[2],g:svg(sekolahBg+orang(160,171,1.35),a[2])}}),
+ sudut:[{n:'Low angle',k:'Kamera di bawah dan mendongak. Subjek tampak besar dan kuat.',g:sudut(146,-22)},{n:'Eye level',k:'Kamera sejajar mata. Subjek tampak wajar dan setara.',g:sudut(48,0)},{n:'High angle',k:'Kamera di atas dan menunduk. Subjek tampak kecil dan lemah.',g:sudut(28,26)}],
+ sepertiga:[{n:'Di tengah',k:'Subjek di tengah. Arah pandangnya terasa sempit.',g:svg(sekolahBg+orang(160,234,2,{m:2.600})+garis3)},{n:'Di garis sepertiga',k:'Subjek di garis kiri, ruang kosong di depan pandangannya.',g:svg(sekolahBg+orang(107,234,2,{m:2.600})+garis3)}],
+ cahaya:[{n:'Dari depan',k:'Wajah terang merata, tetapi tampak datar.',g:cahaya('d')},{n:'Dari samping',k:'Satu sisi terang, sisi lain berbayang. Wajah tampak berdimensi.',g:cahaya('s')},{n:'Dari belakang',k:'Latar terang, wajah gelap. Hasilnya siluet.',g:cahaya('b')}],
+ kedalaman:[{n:'Datar',k:'Subjek menempel di tembok. Tidak ada kesan ruang.',g:svg('<path fill="#d5dde4" d="M0 0h320v180H0z"/><path fill="#9aa7b3" d="M0 158h320v22H0z"/>'+orang(160,168,1.1))},{n:'Garis pemandu',k:'Garis lorong menuntun mata ke subjek.',g:svg(lorong+orang(160,122,.62))},{n:'Latar depan',k:'Daun dekat kamera memberi lapisan kedalaman.',g:svg(sekolahBg+orang(176,170,1.1)+'<defs><filter id="bl"><feGaussianBlur stdDeviation="3"/></filter></defs><g filter="url(#bl)" fill="#1f6b45"><path d="M-10-10h90Q70 40 20 60T-10 120zM-10 190V110q50 0 80 80zM330-10v80q-50-10-70-80z"/><path fill="#2f8a5b" d="M-10 60q60-10 90 40-50 20-90-10zM330 190h-80q20-50 80-60z"/></g>')}]
+};
+var BLR='<defs><filter id="b4"><feGaussianBlur stdDeviation="4"/></filter><filter id="bg"><feGaussianBlur stdDeviation="9 .6"/></filter><filter id="nz" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2"/><feColorMatrix values="1.6 0 0 0 -.4 0 1.6 0 0 -.4 0 0 1.6 0 -.4 0 0 0 0 1"/></filter></defs>';
+var malam='<path fill="#26344d" d="M0 0h320v180H0z"/><path fill="#1b2740" d="M0 148h320v32H0z"/><path d="M232 34l-60 114h120z" fill="#ffe07a" opacity=".28"/><path d="M220 18h24l10 20h-44z" fill="#ffc61a"/><path d="M231 0h2v18h-2z" fill="#14233b"/>';
+var rumahBg='<path fill="#f0e3cf" d="M0 0h320v180H0z"/><path fill="#b98d63" d="M0 146h320v34H0z"/><path fill="#fff" d="M24 30h84v66H24z"/><path fill="#cfe6f4" d="M29 35h35v56H29zM68 35h35v56H68z"/><path fill="#8a5f3e" d="M214 92h92v8h-92zM220 100h7v52h-7zM293 100h7v52h-7z"/><path fill="#fff" d="M240 74h18v18h-18z"/><path d="M258 78q9 0 9 6t-9 5" fill="none" stroke="#fff" stroke-width="3"/>';
+function latar(k){return '<path fill="#a9d3ee" d="M0 0h320v180H0z"/><path fill="#c9cfc4" d="M0 150h320v30H0z"/><g transform="translate(160 150) scale('+k+') translate(-130 -150)"><path fill="#f3f6f8" d="M52 68h156v82H52z"/><path fill="#c8573f" d="M42 68l16-20h144l16 20z"/><g fill="#5f86a8"><path d="M64 82h24v22H64zM100 82h24v22h-24zM136 82h24v22h-24zM172 82h24v22h-24zM64 118h24v18H64zM172 118h24v18h-24z"/></g></g>'}
+function wajah(x,m,s,o){return '<g'+(o||'')+'>'+orang(x,180+s*63,s,{m:m})+'</g>'}
+var denah=function(kam){return svg('<path fill="#dfe6ec" d="M0 0h320v180H0z"/><path fill="#ffc61a" opacity=".35" d="M0 62h320v118H0z"/><path d="M0 62h320" stroke="#c8281f" stroke-width="3" stroke-dasharray="9 6"/>'+
+  [[92,'#1d4fd1',1],[228,'#0b7a53',-1]].map(function(p){return '<g transform="translate('+p[0]+' 62)"><path d="M'+(p[2]*14)+' -8L'+(p[2]*31)+' 0L'+(p[2]*14)+' 8z" fill="'+p[1]+'"/><ellipse rx="13" ry="22" fill="#fff" stroke="'+p[1]+'" stroke-width="4"/><circle r="11" fill="#1c1a22"/></g>'}).join('')+
+  kam.map(function(k){return '<g transform="translate('+k[0]+' '+k[1]+') rotate('+k[2]+')"><path d="M12 0l62-20v40z" fill="'+k[3]+'" opacity=".3"/><path d="M-15-11h22v22h-22zM7-5l9-5V10L7 5z" fill="'+k[3]+'"/></g>'}).join(''))};
+var pintu='<path fill="#e9dcc6" d="M0 0h320v180H0z"/><path fill="#b98d63" d="M0 160h320v20H0z"/><path fill="#6b4a33" d="M172 12h92v148h-92z"/><path fill="#8a5f3e" d="M178 18h80v142h-80z"/><path fill="none" stroke="#6b4a33" stroke-width="2" d="M190 30h56v48h-56zM190 92h56v54h-56z"/>'+orang(140,166,1.35,{a:1})+'<path d="M181 92h5v13h-5z" fill="#c9a227"/><path d="M182 96h-9v3.500h9z" fill="#ffd95a"/><path d="M155 72l14 26 5-3-13-27z" fill="#fff" stroke="#14233b" stroke-width="1"/><g fill="#cf8f5c" stroke="#9c6238" stroke-width=".5"><path d="M167 94.500l5-2.500 7 1.800q2 .8 1 2.200l-5 .2 4.500.6q1 1.200-.2 2.100l-4.600.1 3.600.8q.6 1.300-.6 1.800l-4.700-.2q-3.500-1-6-4z"/></g>';
+var sekolahDua=sekolahBg+orang(138,160,.62,{m:2})+orang(168,160,.62,{m:-2});
+Object.assign(ILUS,{
+ rana:[{n:'Cepat',k:'1/1000 detik. Lompatan tampak beku dan tajam.',g:svg(latar(1)+'<ellipse cx="160" cy="166" rx="26" ry="4" fill="#14233b" opacity=".25"/>'+orang(160,148,1.15))},{n:'Lambat',k:'1/15 detik. Orangnya buram karena sempat berpindah.',g:svg(BLR+latar(1)+'<g filter="url(#bg)">'+orang(160,166,1.15)+'</g><g opacity=".3">'+orang(172,166,1.15)+orang(150,166,1.15)+'</g>')}],
+ bukaan:[{n:'f/2, besar',k:'Ruang tajam sempit. Latar buram, mata langsung ke subjek.',g:svg(BLR+sekolahBg+'<g filter="url(#b4)">'+sekolahBg+'</g>'+orang(160,250,2.200))},{n:'f/11, kecil',k:'Ruang tajam luas. Subjek dan latar sama-sama tajam.',g:svg(sekolahBg+orang(160,250,2.200))}],
+ iso:[{n:'ISO 100',k:'Gambar bersih, tetapi butuh cahaya lebih banyak.',g:svg(malam+orang(232,164,1.15)+'<path fill="#14233b" opacity=".3" d="M0 0h320v180H0z"/>')},{n:'ISO 6400',k:'Lebih terang, tetapi muncul bintik di seluruh gambar.',g:svg(BLR+malam+orang(232,164,1.15)+'<path fill="#fff" opacity=".1" d="M0 0h320v180H0z"/><rect width="320" height="180" filter="url(#nz)" opacity=".3"/>')}],
+ suhu:[['Hangat','Sekitar 3200 K. Terasa akrab dan nyaman.','#ff9a3c',.3],['Netral','Sekitar 5600 K. Putih terlihat putih.','#fff',0],['Dingin','Di atas 7000 K. Terasa sepi dan berjarak.','#2f6df0',.32]].map(function(a){return {n:a[0],k:a[1],g:svg(rumahBg+orang(160,250,2.100)+'<path fill="'+a[2]+'" opacity="'+a[3]+'" d="M0 0h320v180H0z"/>')}}),
+ lensa:[['Lebar','Latar tampak kecil dan jauh. Ruang terasa luas.',.55],['Normal','Mirip dengan pandangan mata kita.',1],['Tele','Latar tampak besar dan dekat dengan subjek.',2.100]].map(function(a){return {n:a[0],k:a[1],g:svg(latar(a[2])+orang(160,172,1.25))}}),
+ pembuka:[['Establishing','Tempatnya dulu: ini cerita di sekolah.','0 0 320 180'],['Medium','Lalu kegiatannya: dua siswa sedang berbicara.','101 92 104 58.500'],['Close up','Terakhir perasaannya, lewat wajah satu tokoh.','122 93 34 19.125']].map(function(a){return {n:a[0],k:a[1],vb:a[2],g:svg(sekolahDua,a[2])}}),
+ lawan:[{n:'Sisi yang sama',k:'Kedua kamera di bawah garis. Arah pandang tetap berhadapan.',g:denah([[62,146,-34,'#0b7a53'],[258,146,-146,'#1d4fd1']])},{n:'Melewati garis',k:'Satu kamera menyeberang. Keduanya tampak melihat ke arah yang sama.',g:denah([[62,146,-34,'#0b7a53'],[268,16,164,'#c8281f']])},{n:'Lewat bahu',k:'Bahu di depan, wajah lawan bicara menjadi pusat.',g:svg(BLR+rumahBg+'<g filter="url(#b4)">'+rumahBg+'</g>'+wajah(196,-2,2.700)+'<g filter="url(#b4)"><path d="M-20 190V130q30-34 62-34 46 4 66 50l8 44z" fill="#e8edf3"/><ellipse cx="46" cy="62" rx="38" ry="48" fill="#1c1a22"/></g>')}],
+ insert:[{n:'Gambar lebar',k:'Seseorang berdiri di depan pintu. Biasa saja.',vb:'0 0 320 180',g:svg(pintu)},{n:'Insert',k:'Tangan di gagang pintu. Penonton mulai bertanya ada apa.',vb:'146 79 62 34.875',g:svg(pintu,'146 79 62 34.875')}],
+ suasana:[{n:'High key',k:'Terang merata, bayangan tipis. Terasa ceria.',g:svg('<path fill="#f4f8fb" d="M0 0h320v180H0z"/><circle cx="160" cy="80" r="120" fill="#fff"/>'+orang(160,502,4.500))},{n:'Low key',k:'Sebagian besar gelap, satu sisi disinari. Terasa tegang.',g:svg('<defs><filter id="lk"><feColorMatrix values=".1 0 0 0 .02 0 .1 0 0 .03 0 0 .12 0 .05 0 0 0 1 0"/></filter><clipPath id="lc"><path d="M0 0h152q12 60-2 92t10 88H0z"/></clipPath></defs><path fill="#0a101c" d="M0 0h320v180H0z"/><g filter="url(#lk)">'+orang(160,502,4.500)+'</g><g clip-path="url(#lc)">'+orang(160,502,4.500)+'</g>')}],
+ lapisan:[{n:'Sejajar',k:'Dua tokoh sama besar. Hubungan mereka tidak terbaca.',g:svg(rumahBg+orang(130,172,1.250)+orang(190,172,1.250))},{n:'Berlapis',k:'Satu besar di depan, satu kecil di belakang. Ada jarak di antara mereka.',g:svg(rumahBg+orang(232,160,.85,{m:-2})+orang(92,330,3.100,{m:-2.400}))}]
+});
+
+/* ---------- layar ---------- */
+function tampil(html,fokus){app.innerHTML=html;scrollTo(0,0);var j=app.querySelector('h1,h2');if(fokus!==false&&j){j.tabIndex=-1;j.focus({preventScroll:true})}}
+function ke(t){S.tahap=t;simpan();gambar()}
+function gambar(){({daftar:daftar,diri:diri,tingkat:tingkat,peta:peta,materi:materi,soal:soal,misi:misi,kamera:kamera,selesai:selesai})[S.tahap]()}
+function kepala(t){return '<div class="kepala" aria-label="Tingkat '+(S.t+1)+'"><b>Pos '+(TK.i+1)+'</b><ol>'+['Baca','Jawab','Potret'].map(function(n,i){return '<li class="'+(i<=t?'on':'')+'"'+(i===t?' aria-current="step"':'')+'>'+n+'</li>'}).join('')+'</ol></div>'}
+
+function daftar(){
+  tampil('<form class="hal" id="f"><div class="pelat"><h1>'+h(R.judul)+'</h1><div class="no" aria-hidden="true">00</div><div class="siapa">'+h(R.sekolah)+'</div></div>'+
+  '<div class="form"><label>Nama lengkap<input name="nama" required maxlength="60" autocomplete="name"></label><label>No. absen<input name="absen" required inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" title="Isi dengan angka" autocomplete="off"></label>'+
+  '<label class="penuh">Kelas<select name="kelas" required><option value="">Pilih kelas</option>'+R.kelas.map(function(k){return '<option>'+h(k)+'</option>'}).join('')+'</select></label>'+
+  '</div>'+
+  '<div class="pasang" hidden></div><div class="bawah"><p class="pesan" role="alert"></p><button class="tombol">Lanjut ke foto diri</button><p class="kecil">'+RALLY.tingkat.length+' tingkat. Di tiap pos kamu membaca, menjawab soal, lalu memotret. Hasilnya tersimpan di HP ini dan menjadi file PDF untuk dikirim ke guru. Media oleh '+h(R.pengembang)+'.</p></div></form>',false);
+  tawarPasang();
+  var f=$('#f'),pl=function(){var a=f.absen.value.replace(/\D/g,'');$('.no').textContent=a?('0'+a).slice(-2):'00';$('.siapa').textContent=[f.nama.value.trim(),f.kelas.value].filter(Boolean).join(', ')||R.sekolah};
+  f.oninput=pl;f.onchange=pl;
+  f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('button'),ps=f.querySelector('.pesan');
+    S.nama=f.nama.value.trim();S.absen=+f.absen.value;S.kelas=f.kelas.value;ps.textContent='';
+    if(!S.nama){ps.textContent='Isi nama lengkapmu dulu.';return}
+    if(!S.absen){ps.textContent='Nomor absen dimulai dari 1.';return}
+    b.disabled=true;b.textContent='Membuka kamera…';hadap='user';
+    nyala().then(null,function(){}).then(function(){ke('diri')})}
+}
+/* ---------- foto diri ---------- */
+function diri(){
+  hadap='user';
+  tampil('<div class="kamera"><div class="atas"><span>Foto diri, '+h(S.nama)+'</span></div><div class="layar diri"></div><div class="lensa"></div><div class="arah"><p></p></div><div class="kontrol"></div></div>',false);
+  var L=$('.layar'),K=$('.kontrol'),info=$('.arah p');
+  if(S.diri){
+    matikan();L.innerHTML='<img alt="Foto dirimu" src="'+S.diri+'">';info.textContent='Pastikan wajahmu terlihat jelas. Foto ini tampil di halaman pertama tugasmu.';
+    K.className='kontrol tinjau';K.innerHTML='<button class="tombol dua">Ulangi</button><button class="tombol">Pilih tingkat</button>';
+    K.children[0].onclick=function(){S.diri=null;simpan();diri()};
+    K.children[1].onclick=function(){ke('tingkat')};return}
+  L.innerHTML='<video playsinline muted autoplay></video>';info.textContent='Hadapkan wajah ke kamera, di tempat yang terang.';
+  K.innerHTML='<span></span><button class="rana" aria-label="Ambil foto diri" disabled></button><span></span>';
+  var v=L.firstChild,b=K.children[1];
+  function pasang(){if(!v.isConnected)return;v.srcObject=aliran;cermin(L);pasangLensa($('.lensa'),diriLagi);v.onloadeddata=function(){b.disabled=false};v.play().catch(function(){})}
+  function diriLagi(){b.disabled=true;nyala().then(pasang,diri)}
+  aliran&&aliran.active?pasang():nyala().then(pasang,function(e){if(!K.isConnected||(e&&e.name==='Batal'))return;info.innerHTML=alasan(e);K.className='kontrol tinjau';
+    K.innerHTML='<button class="tombol dua">Coba lagi</button><button class="tombol">Kamera HP</button>';K.children[0].onclick=diri;K.children[1].onclick=function(){lewatHp('user',3/4,600,function(g){S.diri=g;simpan();diri()},info)}});
+  b.onclick=function(){if(!v.videoWidth)return;S.diri=potong(v,v.videoWidth,v.videoHeight,3/4,600);simpan();diri()};
+}
+function alasan(e){var c=bukaChrome();return e&&e.name==='NotAllowedError'?'Izin kamera ditolak. Ketuk ikon di kiri alamat web, izinkan Kamera, lalu coba lagi.':!window.isSecureContext?'Kamera hanya bisa dibuka lewat alamat https. Buka tautan dari gurumu.':!navigator.mediaDevices?(c?'Browser ini tidak bisa membuka kamera. <a href="'+h(c)+'" style="color:inherit;font-weight:700">Buka di Chrome</a>':'Browser ini tidak bisa membuka kamera. Salin tautannya, lalu buka di Chrome atau Safari.'):'Kamera tidak terbuka. Tutup aplikasi lain yang memakai kamera, lalu coba lagi.'}
+function lewatHp(arah,rasio,maks,ok,info){var f=$('#ambil');f.setAttribute('capture',arah);f.value='';f.onchange=function(){if(!f.files[0])return;var u=URL.createObjectURL(f.files[0]),g=new Image();
+  g.onload=function(){URL.revokeObjectURL(u);ok(potong(g,g.naturalWidth,g.naturalHeight,rasio,maks))};g.onerror=function(){URL.revokeObjectURL(u);info.textContent='Foto itu tidak bisa dibaca. Ambil foto lagi.'};g.src=u};f.click()}
+function cap(i,baru){return '<svg class="cap'+(baru?' baru':'')+'" viewBox="0 0 80 80" role="img" aria-label="Pos '+(i+1)+' selesai"><g fill="none" stroke="currentColor"><circle cx="40" cy="40" r="36" stroke-width="4"/><circle cx="40" cy="40" r="29" stroke-width="1.500"/></g><g fill="currentColor" text-anchor="middle" font-weight="850"><text x="40" y="36" font-size="15">Pos '+(i+1)+'</text><text x="40" y="53" font-size="15">lolos</text></g></svg>'}
+var capBaru=-1;
+function tingkat(){
+  matikan();var n=S.tk.filter(function(t){return t&&t.tamat}).length,m=RALLY.tingkat.length;
+  tampil('<div class="hal"><h1>'+(n>=m?'Semua tingkat selesai, ':n?'Lanjut ke tingkat '+(n+1)+', ':'Siap mulai, ')+h(S.nama.split(' ')[0])+'?</h1><ol class="rute tiga">'+RALLY.tingkat.map(function(t,i){var l=i<n;
+    return '<li class="'+(l?'lewat':i===n?'kini':'')+'"><div class="jalan"><b>'+(i+1)+'</b></div><div><strong>'+h(t.tema)+'</strong><span class="kecil">'+(l?'Selesai '+tgl(S.tk[i].tamat).split(', ')[1].replace(/ (\S{3})\S* /,' $1 '):i===n?t.pos.length+' pos':'Terbuka setelah tingkat '+i)+'</span></div>'+(l?'<button class="buka" data-t="'+i+'">PDF</button>':'<span></span>')+'</li>'}).join('')+'</ol><div class="bawah">'+(n<m?'<button class="tombol" id="n">'+(S.tk[n]?'Lanjutkan':'Mulai')+' tingkat '+(n+1)+'</button>':'')+'<button class="sisi" id="lain" style="color:var(--ink)">Mulai untuk siswa lain</button></div></div>');
+  if(n>=m)$('h1').textContent='Semua tingkat selesai, '+S.nama.split(' ')[0];
+  if(n<m)$('#n').onclick=function(){if(S.tk[n]){pakai(n);ke('peta')}else mulaiTingkat(n)};
+  $('.rute').onclick=function(e){var b=e.target.closest('.buka');if(b){pakai(+b.dataset.t);ke('selesai')}};
+  siswaLain();
+}
+function siswaLain(){$('#lain').onclick=function(){if(this.dataset.y){S=baru();TK=null;R=RALLY;simpan();gambar();return}this.dataset.y=1;this.style.color='var(--merah)';this.textContent='Hapus semua hasil dan mulai baru? Simpan PDF dulu.'}}
+function peta(){
+  var r=R.pos.map(function(p,i){var l=i<TK.i,k=i===TK.i;
+    return '<li class="'+(l?'lewat':k?'kini':'')+'"><div class="jalan"><b>'+(i+1)+'</b></div><div><strong>'+h(p.nama)+'</strong><span class="kecil">'+(l?(TK.pos[i].foto?'Foto tersimpan':'Waktu habis, tanpa foto'):TK.pos[i].soal.length+' soal, '+p.misi.menit+' menit memotret')+'</span></div>'+(l&&TK.pos[i].foto?cap(i,i===capBaru):'<span></span>')+'</li>'}).join('');
+  capBaru=-1;
+  tampil('<div class="hal"><h1>'+(TK.i?'Lanjut ke pos '+(TK.i+1):'Tingkat '+(S.t+1)+': '+h(R.tema))+'</h1><ol class="rute">'+r+'</ol><div class="bawah"><button class="tombol" id="n">Buka pos '+(TK.i+1)+'</button></div></div>');
+  $('#n').onclick=function(){ke('materi')};
+}
+function materi(){
+  var p=R.pos[TK.i],v=ILUS[p.gambar];
+  tampil('<div class="hal">'+kepala(0)+'<h1>'+h(p.nama)+'</h1><div class="bidik"></div>'+(v?'<div class="pilih">'+v.map(function(x,i){return '<button data-i="'+i+'">'+x.n+'</button>'}).join('')+'</div><p class="ket" aria-live="polite"></p>':'')+'<p class="teks">'+h(p.materi)+'</p><div class="bawah"><button class="tombol" id="n">Jawab soal</button></div></div>');
+  var b=$('.bidik');
+  if(v){var kini=-1,pilih=function(i){
+      var s=b.querySelector('svg');
+      if(v[i].vb&&s&&!matchMedia('(prefers-reduced-motion:reduce)').matches)zoom(s,v[i].vb);else b.innerHTML=v[i].g;
+      kini=i;$('.ket').textContent=v[i].k;[].forEach.call(document.querySelectorAll('.pilih button'),function(o,j){o.setAttribute('aria-pressed',String(j===i))})};
+    $('.pilih').onclick=function(e){var t=e.target.closest('button');if(t&&+t.dataset.i!==kini)pilih(+t.dataset.i)};pilih(0)}
+  else if(p.gambar){var g=new Image();g.alt=p.nama;g.src=p.gambar;b.appendChild(g)}else b.remove();
+  $('#n').onclick=function(){ke('soal')};
+}
+var zt=0;
+function zoom(s,vb){var a=s.getAttribute('viewBox').split(' ').map(Number),z=vb.split(' ').map(Number),t0=performance.now(),n=++zt;
+  (function l(t){if(n!==zt)return;var k=Math.min(1,Math.max(0,(t-t0)/380));k=1-Math.pow(1-k,3);s.setAttribute('viewBox',a.map(function(x,i){return (x+(z[i]-x)*k).toFixed(2)}).join(' '));if(k<1)requestAnimationFrame(l)})(t0)}
+function soal(){
+  var d=TK.pos[TK.i],p=d;if(d.q>=p.soal.length)return ke('misi');
+  var s=p.soal[d.q],j=d.jawab[d.q],sudah=j!==undefined,b=0,ok=j===b;
+  tampil('<div class="hal">'+kepala(1)+'<p class="kecil">Soal '+(d.q+1)+' dari '+p.soal.length+'</p><h2>'+h(s.tanya)+'</h2><div class="jawab">'+d.urut[d.q].map(function(o){return '<button data-o="'+o+'"'+(sudah?' disabled':'')+' class="'+(sudah?(o===b?'ya':o===j?'tidak':''):'')+'">'+h(s.pilihan[o])+'</button>'}).join('')+'</div>'+
+  (sudah?'<div class="bahas" role="status"><h2 class="'+(ok?'ya':'tidak')+'">'+(ok?'Benar':'Belum tepat')+'</h2><p>'+h(s.alasan)+'</p></div>':'')+'<div class="bawah">'+(sudah?'<button class="tombol" id="n">'+(d.q+1<p.soal.length?'Soal berikutnya':'Lihat misi foto')+'</button>':'')+'</div></div>',!sudah);
+  if(sudah){$('#n').onclick=function(){d.q++;d.q<p.soal.length?ke('soal'):ke('misi')};$('#n').focus({preventScroll:true});$('#n').scrollIntoView({block:'end'})}
+  else $('.jawab').onclick=function(e){var t=e.target.closest('button');if(!t||d.jawab[d.q]!==undefined)return;d.jawab[d.q]=+t.dataset.o;simpan();soal()};
+}
+function daftarCek(m){return '<ul class="cek">'+m.cek.map(function(c){return '<li>'+h(c)+'</li>'}).join('')+'</ul>'}
+function misi(){
+  var m=R.pos[TK.i].misi;
+  tampil('<div class="hal">'+kepala(2)+'<h1>'+h(m.judul)+'</h1><p class="teks">'+h(m.perintah)+'</p>'+daftarCek(m)+'<div class="waktu"><b>'+m.menit+'</b><span>menit, dihitung sejak kamera terbuka. Waktu tetap berjalan walau halaman ditutup.</span></div>'+
+  '<p class="teks kecil">Minta izin dulu kepada orang yang kamu potret, dan jangan memotret di tengah jalan atau tangga.</p><div class="bawah"><p class="pesan" role="alert"></p><button class="tombol" id="n">Buka kamera</button><button class="tombol dua" id="b" hidden>Pakai kamera bawaan HP</button></div></div>');
+  $('#n').onclick=function(){var t=this;hadap='environment';t.disabled=true;t.textContent='Membuka kamera…';
+    nyala().then(function(){mulaiWaktu();ke('kamera')},function(e){t.disabled=false;t.textContent='Coba buka lagi';$('#b').hidden=false;
+      $('.pesan').innerHTML=alasan(e)})};
+  $('#b').onclick=function(){mulaiWaktu();TK.pos[TK.i].bawaan=true;ke('kamera')};
+}
+function mulaiWaktu(){var d=TK.pos[TK.i];if(!d.batas)d.batas=Date.now()+R.pos[TK.i].misi.menit*60000}
+
+/* ---------- kamera ---------- */
+var aliran=null,hadap='environment',jam=0,dipilih={user:'',environment:''},daftarKam=[],giliran=0;
+function nyala(){
+  matikan();var no=giliran,md=navigator.mediaDevices;
+  if(!md||!md.getUserMedia)return Promise.reject({name:'Tidak'});
+  var hd={width:{ideal:2560},height:{ideal:1440}},id=dipilih[hadap],coba=[];
+  var zm=/Chrome\//.test(navigator.userAgent)?{zoom:true}:{};
+  if(id)coba.push(Object.assign({deviceId:{exact:id}},hd,zm),{deviceId:{exact:id}});
+  coba.push(Object.assign({facingMode:{ideal:hadap}},hd,zm),Object.assign({facingMode:{ideal:hadap}},hd),{facingMode:hadap},true);
+  function buka(i,ulang){return md.getUserMedia({audio:false,video:coba[i]}).catch(function(e){
+    if(no!==giliran||e.name==='NotAllowedError'||e.name==='SecurityError')throw e;
+    if(e.name==='NotReadableError'&&!ulang)return new Promise(function(ok){setTimeout(ok,500)}).then(function(){return buka(i,1)});
+    if(i+1<coba.length)return buka(i+1);throw e})}
+  return buka(0).then(function(s){
+    if(no!==giliran){s.getTracks().forEach(function(t){t.stop()});throw {name:'Batal'}}
+    aliran=s;return md.enumerateDevices().then(function(d){daftarKam=namaiKamera(d)},function(){})});
+}
+/* Memberi nama pada setiap kamera yang dibuka oleh browser HP. */
+function namaiKamera(d){
+  var n={b:0,d:0,x:0},a=d.filter(function(k){return k.kind==='videoinput'&&k.deviceId}).map(function(k){
+    var l=k.label||'',c={};try{c=k.getCapabilities?k.getCapabilities():{}}catch(e){}
+    var f=c.facingMode||[],sisi=f.indexOf('user')>=0||/front|user|depan|facetime/i.test(l)?'d':f.indexOf('environment')>=0||/back|rear|environment|belakang/i.test(l)?'b':'x';
+    var jenis=/ultra|0[.,]5/i.test(l)?'Ultra lebar':/tele/i.test(l)?'Tele':/dual|triple|ganda|rangkap/i.test(l)?'Gabungan':/macro|makro/i.test(l)?'Makro':'';
+    n[sisi]++;return {id:k.deviceId,sisi:sisi,jenis:jenis,no:n[sisi]}});
+  a.forEach(function(k){var s=k.sisi==='d'?'Depan':k.sisi==='b'?'Belakang':'Kamera';
+    k.nama=k.jenis&&k.sisi!=='x'?(k.sisi==='d'?'Depan '+k.jenis.toLowerCase():k.jenis):n[k.sisi]>1?s+' '+k.no:s});
+  return a.sort(function(p,q){return 'bxd'.indexOf(p.sisi)-'bxd'.indexOf(q.sisi)})}
+function trek(){return aliran&&aliran.getVideoTracks()[0]}
+function setelan(){var t=trek();try{return t?t.getSettings():{}}catch(e){return {}}}
+/* Baris pilihan kamera dan zoom, dipakai di foto diri dan misi. */
+function pasangLensa(wadah,ganti){
+  wadah.innerHTML='';var st=setelan(),t=trek(),c={};try{c=t&&t.getCapabilities?t.getCapabilities():{}}catch(e){}
+  if(daftarKam.length>1){var w=document.createElement('div');w.setAttribute('role','group');w.setAttribute('aria-label','Pilih kamera');
+    daftarKam.forEach(function(k){var b=document.createElement('button'),on=k.id===st.deviceId;b.textContent=k.nama;b.setAttribute('aria-pressed',String(on));
+      b.onclick=function(){if(on)return;dipilih[hadap]=k.id;ganti()};w.appendChild(b);if(on)setTimeout(function(){w.scrollLeft=b.offsetLeft-w.offsetLeft-60},0)});wadah.appendChild(w)}
+  if(c.zoom&&c.zoom.max>c.zoom.min){var z=st.zoom||1,l=document.createElement('label');
+    l.innerHTML='Zoom<input type="range"><span></span>';var r=l.children[0],o=l.children[1];
+    r.min=c.zoom.min;r.max=Math.min(c.zoom.max,Math.max(10,c.zoom.min));r.step=c.zoom.step||.1;r.value=z;
+    var tl=function(){o.textContent=(+r.value).toFixed(1).replace('.',',')+'x'};tl();
+    r.oninput=function(){tl();t.applyConstraints({advanced:[{zoom:+r.value}]}).catch(function(){})};wadah.appendChild(l)}
+}
+function cermin(L){var f=setelan().facingMode,k=daftarKam.filter(function(x){return x.id===setelan().deviceId})[0];L.classList.toggle('cermin',f?f==='user':!!k&&k.sisi==='d')}
+function bukaChrome(){return /Android/i.test(navigator.userAgent)&&location.protocol==='https:'?'intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end':''}
+function matikan(){giliran++;if(aliran){aliran.getTracks().forEach(function(t){t.stop()});aliran=null}}
+function kamera(){
+  var p=R.pos[TK.i],m=p.misi,d=TK.pos[TK.i],pakaiGaris=!!m.garis;clearInterval(jam);
+  if(Date.now()>=d.batas)return habis();
+  tampil('<div class="kamera"><div class="atas"><span>Pos '+(TK.i+1)+', '+h(p.nama.toLowerCase())+'</span><div class="timer" role="timer"></div></div><div class="layar"></div><div class="lensa"></div><div class="arah"><h2>'+h(m.judul)+'</h2>'+daftarCek(m)+'<p class="kecil"></p></div><div class="kontrol"></div></div>',false);
+  var L=$('.layar'),K=$('.kontrol'),info=$('.arah .kecil');
+  function detik(){var s=Math.max(0,Math.ceil((d.batas-Date.now())/1000)),t=$('.timer');if(!t)return clearInterval(jam);t.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2);t.classList.toggle('mepet',s<=30);if(s<=0){clearInterval(jam);habis()}}
+  detik();if(S.tahap!=='kamera')return;jam=setInterval(detik,250);
+  d.draf?tinjau():bidik();
+  function bidik(){
+    K.className='kontrol';
+    if(d.bawaan){L.innerHTML='';info.textContent='Di kamera HP, pegang mendatar. Hasilnya dipotong menjadi 16:9.';K.className='kontrol tinjau';K.style.gridTemplateColumns='1fr';K.innerHTML='<button class="tombol">Ambil foto</button>';
+      K.firstChild.onclick=function(){lewatHp('environment',16/9,1600,function(g){if(S.tahap!=='kamera')return;d.draf=g;simpan();kamera()},info)};return}
+    L.innerHTML='<video playsinline muted autoplay></video><div class="garis"'+(pakaiGaris?'':' hidden')+'></div>';
+    info.textContent='Pegang HP tegak. Bingkai di atas sudah lanskap 16:9, seperti layar film.';
+    K.innerHTML='<button class="sisi" aria-pressed="'+pakaiGaris+'">Garis bantu</button><button class="rana" aria-label="Ambil foto" disabled></button><button class="sisi">Balik kamera</button>';
+    var v=L.querySelector('video'),b=K.children;
+    function pasang(){if(!v.isConnected)return;v.srcObject=aliran;cermin(L);pasangLensa($('.lensa'),function(){b[1].disabled=true;nyala().then(pasang,gagal)});v.onloadeddata=function(){b[1].disabled=false};v.play().catch(function(){})}
+    function gagal(e){if((e&&e.name==='Batal')||!v.isConnected)return;matikan();ke('misi')}
+    aliran&&aliran.active?pasang():nyala().then(pasang,gagal);
+    b[0].onclick=function(){pakaiGaris=!pakaiGaris;L.querySelector('.garis').hidden=!pakaiGaris;this.setAttribute('aria-pressed',String(pakaiGaris))};
+    b[1].onclick=function(){if(!v.videoWidth||Date.now()>=d.batas)return;d.draf=potong(v,v.videoWidth,v.videoHeight,16/9,1600);simpan();tinjau();L.insertAdjacentHTML('beforeend','<div class="kedip"></div>')};
+    b[2].onclick=function(){b[1].disabled=true;var a=setelan().deviceId,k=daftarKam.filter(function(x){return x.id===a})[0],depan=k?k.sisi==='d':setelan().facingMode==='user',tuju=daftarKam.filter(function(x){return depan?x.sisi==='b':x.sisi==='d'})[0]||daftarKam.filter(function(x){return x.id!==a})[0];dipilih.environment=tuju?tuju.id:'';nyala().then(pasang,gagal)};
+  }
+  function tinjau(){
+    $('.lensa').innerHTML='';
+    L.innerHTML='<img alt="Foto yang baru kamu ambil" src="'+d.draf+'">';info.textContent='Cocokkan fotomu dengan daftar di atas. Kalau waktu habis, foto ini yang dipakai.';
+    K.className='kontrol tinjau';K.style.gridTemplateColumns='';K.innerHTML='<button class="tombol dua">Ulangi</button><button class="tombol">Pakai foto ini</button>';
+    K.children[0].onclick=function(){bidik()};K.children[1].onclick=function(){terima()};
+  }
+}
+/* Foto misi dipotong ke 16:9, sesuai format layar video. */
+function potong(x,w,t,ra,maks){var cw=w,ct=w/ra;if(ct>t){ct=t;cw=t*ra}var W=Math.round(Math.min(maks,cw)),c=document.createElement('canvas');c.width=W;c.height=Math.round(W/ra);
+  c.getContext('2d').drawImage(x,(w-cw)/2,(t-ct)/2,cw,ct,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85)}
+function terima(){var d=TK.pos[TK.i];clearInterval(jam);matikan();
+  d.foto=d.draf;d.draf=null;d.jam=Date.now();d.sisa=Math.max(0,Math.round((d.batas-Date.now())/1000));maju()}
+function habis(){var d=TK.pos[TK.i];clearInterval(jam);matikan();d.habis=true;d.sisa=0;if(d.draf){d.foto=d.draf;d.jam=d.batas;d.draf=null}maju()}
+function maju(){capBaru=TK.i;TK.i++;if(TK.i>=N){TK.tamat=Date.now();ke('selesai')}else ke('peta')}
+
+/* ---------- selesai ---------- */
+var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'],BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function tgl(t){var d=new Date(t);return HARI[d.getDay()]+', '+d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()}
+function pukul(t){var d=new Date(t);return ('0'+d.getHours()).slice(-2)+'.'+('0'+d.getMinutes()).slice(-2)}
+function selesai(){
+  var k=nilaiKuis(),file=null;
+  tampil('<div class="hal"><div class="orang"><img src="'+S.diri+'" alt="Foto dirimu"><div><h1>Tingkat '+(S.t+1)+' selesai</h1><div class="besar">'+k.n+'</div><p>Nilai kuis, '+k.b+' dari '+k.t+' benar</p></div></div><div id="kirim" class="kirim" role="status"></div><div class="album">'+
+  R.pos.map(function(p,i){var f=TK.pos[i].foto;return '<div>'+(f?'<img src="'+f+'" alt="'+h(p.misi.judul)+'">':'<div>Tanpa foto</div>')+'<p>Pos '+(i+1)+'</p></div>'}).join('')+'</div><div class="bawah"><button class="tombol" id="u" hidden>Kirim PDF ke guru</button><button class="tombol dua" id="d" disabled>Simpan PDF di HP</button><button class="tombol dua" id="lanjut">'+(S.t+1<RALLY.tingkat.length&&!(S.tk[S.t+1]&&S.tk[S.t+1].tamat)?'Lanjut ke tingkat '+(S.t+2):'Lihat semua tingkat')+'</button></div></div>');
+  function st(c,t){var e=$('#kirim');if(e){e.className='kirim '+c;e.innerHTML='<i></i><span>'+h(t)+'</span>'}}
+  st('','Menyusun PDF…');
+  setTimeout(function(){try{var p=buatPdf(),n=[R.judul+' Tingkat '+(S.t+1),S.kelas,('0'+S.absen).slice(-2)+' '+S.nama].join(' - ').replace(/[^\w .-]/g,'').replace(/ +/g,' ')+'.pdf';
+    file=new File([p.data],n,{type:'application/pdf'});st('beres','Tugasmu siap: PDF '+p.hal+' halaman. Semua hasil tersimpan di HP ini.');
+    $('#d').disabled=false;if(navigator.canShare&&navigator.canShare({files:[file]}))$('#u').hidden=false;else $('#d').className='tombol'}
+    catch(e){st('galat','PDF gagal disusun. Muat ulang halaman ini, hasilmu tidak hilang.');console.error(e)}},60);
+  function unduh(){var a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},60000);st('beres','PDF masuk ke folder Download. Kirim file itu ke gurumu.')}
+  $('#d').onclick=unduh;
+  $('#u').onclick=function(){navigator.share({files:[file],title:file.name}).catch(function(e){if(e.name!=='AbortError')unduh()})};
+  $('#lanjut').onclick=function(){ke('tingkat')};
+}
+
+/* ---------- penyusun PDF (A4, teks asli, foto JPEG) ---------- */
+var LBR=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],[278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
+function buatPdf(){
+  var W=595,H=842,M=40,L=W-2*M,hal=[],isi,y,gbr=[],k=nilaiKuis();
+  var INK='.078 .137 .231',SOFT='.3 .357 .45',KUN='1 .776 .102',GRS='.765 .808 .851',HIJ='.043 .478 .325',MER='.784 .157 .122';
+  function bersih(t){return String(t).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').normalize('NFC').replace(/[^\x20-\x7e\xa1-\xff]/g,'?')}
+  function lebar(t,u,b){var n=0;for(var i=0;i<t.length;i++)n+=LBR[b?1:0][t.charCodeAt(i)-32]||556;return n*u/1000}
+  function bungkus(t,u,b,mx){var o=[],a='';bersih(t).split(/\s+/).forEach(function(q){while(lebar(q,u,b)>mx){var n=q.length;while(lebar(q.slice(0,n),u,b)>mx)n--;if(a){o.push(a);a=''}o.push(q.slice(0,n));q=q.slice(n)}var c=a?a+' '+q:q;if(lebar(c,u,b)>mx){o.push(a);a=q}else a=c});if(a)o.push(a);return o}
+  function teks(t,x,Y,u,b,w,kn){t=bersih(t);if(kn)x-=lebar(t,u,b);isi.push('BT /F'+(b?2:1)+' '+u+' Tf '+(w||INK)+' rg '+x.toFixed(1)+' '+(H-Y).toFixed(1)+' Td ('+t.replace(/[\\()]/g,'\\$&')+') Tj ET')}
+  function para(t,x,u,b,mx,w){bungkus(t,u,b,mx).forEach(function(q){y+=u*1.35;teks(q,x,y,u,b,w)})}
+  function kotak(x,Y,w,t,c){isi.push(c+' rg '+x+' '+(H-Y-t)+' '+w+' '+t+' re f')}
+  function bingkai(x,Y,w,t,c,g){isi.push((c||INK)+' RG '+(g||1)+' w '+x+' '+(H-Y-t)+' '+w+' '+t+' re S')}
+  function foto(d,x,Y,w,t){var b=atob(d.slice(d.indexOf(',')+1)),i=2,pw=0,ph=0,c=function(n){return b.charCodeAt(n)};
+    while(i<b.length){var m=c(i+1);if(m>=0xc0&&m<=0xc3){ph=c(i+5)*256+c(i+6);pw=c(i+7)*256+c(i+8);break}i+=2+c(i+2)*256+c(i+3)}
+    gbr.push({b:b,w:pw,h:ph});isi.push('q '+w+' 0 0 '+t+' '+x+' '+(H-Y-t)+' cm /G'+gbr.length+' Do Q')}
+  function halaman(){isi=[];hal.push(isi);y=M}
+  function muat(t){if(y+t>H-50)halaman()}
+
+  // Halaman 1: identitas, rekap, kolom nilai guru
+  halaman();kotak(0,0,W,96,KUN);teks(R.judul+' Tingkat '+(S.t+1)+': '+R.tema,M,50,23,1);teks('Laporan tugas praktik, '+R.sekolah,M,74,12.5,0);
+  foto(S.diri,M,122,135,180);bingkai(M,122,135,180,INK,2);
+  y=122;var dx=M+159,dl=L-159;
+  [['Nama',S.nama],['Kelas',S.kelas],['Nomor absen',S.absen],['Tanggal pengerjaan',tgl(TK.mulai)],['Waktu',pukul(TK.mulai)+' sampai '+pukul(TK.tamat)+(tgl(TK.mulai)===tgl(TK.tamat)?'':', '+tgl(TK.tamat))]].forEach(function(r){
+    var n=bungkus(r[1],12.5,1,dl-118);teks(r[0],dx,y+12,11,0,SOFT);n.slice(0,2).forEach(function(q,i){teks(q,dx+118,y+12+i*16,12.5,1)});y+=24+(Math.min(2,n.length)-1)*16});
+  y=Math.max(y+4,252);kotak(dx,y,dl,50,INK);teks('Nilai kuis',dx+14,y+22,12,0,'1 1 1');teks(k.b+' dari '+k.t+' jawaban benar',dx+14,y+38,10,0,'1 1 1');teks(k.n,dx+dl-14,y+37,32,1,KUN,1);
+  y=Math.max(y+50,302)+36;teks('Rekap tiap pos',M,y,15,1);y+=12;
+  var X=[M+8,M+42,M+305,M+372,M+446],T=24;
+  kotak(M,y,L,T,INK);['Pos','Misi foto','Kuis','Foto','Nilai foto'].forEach(function(t,i){teks(t,X[i],y+16,10.5,1,'1 1 1')});y+=T;
+  R.pos.forEach(function(p,i){muat(T+4);var d=TK.pos[i],b=0;d.soal.forEach(function(s,q){if(d.jawab[q]===0)b++});
+    teks(i+1,X[0],y+16,11,1);teks(bungkus(p.misi.judul,11,0,255)[0],X[1],y+16,11,0);teks(b+' / '+d.soal.length,X[2],y+16,11,0);teks(d.foto?'Pukul '+pukul(d.jam):'Tidak ada',X[3],y+16,11,0,d.foto?INK:MER);bingkai(X[4],y+3,61,T-6,GRS);y+=T;isi.push(GRS+' RG .7 w '+M+' '+(H-y)+' m '+(W-M)+' '+(H-y)+' l S')});
+  muat(150);y+=30;teks('Penilaian guru',M,y,15,1);y+=12;
+  ['Nilai praktik','Nilai akhir'].forEach(function(t,i){var x=M+i*125;bingkai(x,y,115,66,INK);teks(t,x+9,y+16,10,0,SOFT)});
+  bingkai(M+250,y,L-250,66,INK);teks('Catatan dan tanda tangan',M+259,y+16,10,0,SOFT);y+=66;
+
+  // Foto hasil praktik, dua per halaman
+  var ph=Math.round(L*9/16);halaman();
+  R.pos.forEach(function(p,i){var d=TK.pos[i],m=p.misi;var t=d.foto?ph:56;muat(t+72);
+    teks('Pos '+(i+1)+': '+m.judul,M,y+14,15,1);
+    teks(d.foto?tgl(d.jam)+', pukul '+pukul(d.jam):'',W-M,y+14,9.5,0,SOFT,1);y+=23;
+    if(d.foto)foto(d.foto,M,y,L,ph);else{kotak(M,y,L,t,'.91 .933 .953');teks('Waktu habis, tidak ada foto.',M+16,y+30,13,1,SOFT)}
+    y+=t;para('Kriteria: '+m.cek.join('; ').toLowerCase()+'.',M,10,0,L);if(d.foto)para(d.habis?'Diambil otomatis saat waktu habis.':'Selesai dengan sisa waktu '+Math.floor(d.sisa/60)+' menit '+d.sisa%60+' detik.'+(d.bawaan?' Memakai kamera bawaan HP.':''),M,10,0,L,SOFT);y+=20});
+
+  // Jawaban kuis
+  muat(150);y+=8;teks('Jawaban kuis',M,y+14,15,1);y+=20;
+  R.pos.forEach(function(p,i){TK.pos[i].soal.forEach(function(s,q){var j=TK.pos[i].jawab[q],ok=j===0;
+    muat(20+14*(bungkus(s.tanya,10,0,L-44).length+(ok?1:2)));
+    var y0=y;para(s.tanya,M+44,10,0,L-44);teks((i+1)+'.'+(q+1),M,y0+13.5,10,1);
+    para((ok?'Benar: ':'Salah: ')+s.pilihan[j],M+44,10,1,L-44,ok?HIJ:MER);if(!ok)para('Jawaban yang benar: '+s.pilihan[0],M+44,10,0,L-44);y+=4})});
+
+  var n=hal.length;hal.forEach(function(h,i){isi=h;teks(bungkus(S.nama+', '+S.kelas+', absen '+S.absen,9,0,330)[0],M,H-24,9,0,SOFT);teks('Halaman '+(i+1)+' dari '+n,W-M,H-24,9,0,SOFT,1)});
+  // Susun berkas
+  var o=[],G=5,P=G+gbr.length,xo='';
+  gbr.forEach(function(g,i){xo+='/G'+(i+1)+' '+(G+i)+' 0 R '});
+  o[1]='<</Type/Catalog/Pages 2 0 R>>';o[2]='<</Type/Pages/Count '+n+'/Kids['+hal.map(function(_,i){return (P+2*i)+' 0 R'}).join(' ')+']>>';
+  o[3]='<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>';o[4]='<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>';
+  gbr.forEach(function(g,i){o[G+i]='<</Type/XObject/Subtype/Image/Width '+g.w+'/Height '+g.h+'/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+g.b.length+'>>\nstream\n'+g.b+'\nendstream'});
+  hal.forEach(function(h,i){var t=h.join('\n');o[P+2*i]='<</Type/Page/Parent 2 0 R/MediaBox[0 0 '+W+' '+H+']/Resources<</Font<</F1 3 0 R/F2 4 0 R>>/XObject<<'+xo+'>>>>/Contents '+(P+2*i+1)+' 0 R>>';o[P+2*i+1]='<</Length '+t.length+'>>\nstream\n'+t+'\nendstream'});
+  var z=['%PDF-1.4\n%\xe2\xe3\xcf\xd3\n'],at=z[0].length,x=[];
+  for(var i=1;i<o.length;i++){x[i]=at;var q=i+' 0 obj\n'+o[i]+'\nendobj\n';z.push(q);at+=q.length}
+  z.push('xref\n0 '+o.length+'\n0000000000 65535 f \n'+x.slice(1).map(function(a){return ('0000000000'+a).slice(-10)+' 00000 n \n'}).join('')+'trailer\n<</Size '+o.length+'/Root 1 0 R>>\nstartxref\n'+at+'\n%%EOF');
+  var s=z.join(''),u=new Uint8Array(s.length);for(i=0;i<s.length;i++)u[i]=s.charCodeAt(i);
+  return {data:u,hal:n};
+}
+
+/* Kamera dilepas saat pindah aplikasi, dibuka lagi saat kembali. */
+document.addEventListener('visibilitychange',function(){if(!S)return;var k=S.tahap==='kamera'&&!TK.pos[TK.i].bawaan,d=S.tahap==='diri';if(document.hidden){if(k||d)matikan()}else if(k)kamera();else if(d)diri()});
+
+/* ---------- offline dan pasang di layar utama ---------- */
+var mintaPasang=null,sudahPasang=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,versiBaru=null;
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();mintaPasang=e;tawarPasang()});
+addEventListener('appinstalled',function(){sudahPasang=true;mintaPasang=null;tawarPasang()});
+function tawarPasang(){
+  var w=$('.pasang');if(!w)return;
+  if(versiBaru&&S&&S.tahap==='daftar'){w.hidden=false;w.innerHTML='<span>Versi baru Rally Foto sudah siap.</span><button>Muat ulang</button>';w.querySelector('button').onclick=function(){versiBaru.postMessage('pakai-baru')};return}
+  var tolak=false;try{tolak=localStorage.getItem('rally-tolak-pasang')==='1'}catch(e){}
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(sudahPasang||tolak||(!mintaPasang&&!ios)){w.hidden=true;return}
+  w.hidden=false;
+  w.innerHTML=mintaPasang?'<span>Pasang di layar utama supaya bisa dibuka tanpa internet.</span><button>Pasang</button><button class="x" aria-label="Tutup">Nanti</button>'
+    :'<span>Supaya bisa dibuka tanpa internet: ketuk tombol Bagikan, lalu Tambah ke Layar Utama.</span><button class="x">Tutup</button>';
+  var b=w.querySelectorAll('button');
+  if(mintaPasang)b[0].onclick=function(){mintaPasang.prompt();mintaPasang.userChoice.then(function(){mintaPasang=null;tawarPasang()})};
+  b[b.length-1].onclick=function(){try{localStorage.setItem('rally-tolak-pasang','1')}catch(e){}w.hidden=true};
+}
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+  var muatUlang=false;
+  navigator.serviceWorker.addEventListener('controllerchange',function(){if(muatUlang)return;muatUlang=true;location.reload()});
+  navigator.serviceWorker.register('sw.js').then(function(reg){
+    function siap(w){if(w&&navigator.serviceWorker.controller){versiBaru=w;tawarPasang()}}
+    if(reg.waiting)siap(reg.waiting);
+    reg.addEventListener('updatefound',function(){var w=reg.installing;w.addEventListener('statechange',function(){if(w.state==='installed')siap(w)})});
+  }).catch(function(){});
+}
+
+bukaDb().then(baca).then(function(s){S=s&&s.v===3&&s.tk.every(function(t,i){return t&&RALLY.tingkat[i]&&t.pos.length===RALLY.tingkat[i].pos.length})?s:baru();if(S.tk[S.t])pakai(S.t);gambar();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()});
+})();
+</script>
+</body>
+</html>
